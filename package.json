@@ -2,6 +2,7 @@
   "name": "bookweave",
   "version": "2.0.0",
   "private": true,
+  "main": "server/dist/server.js",
   "description": "BookWeave Publishing Platform — Single-Domain Monolith (Vue 3 + Element Plus Website & Admin, Node.js + TypeScript API)",
   "engines": {
     "node": ">=20.0.0"
