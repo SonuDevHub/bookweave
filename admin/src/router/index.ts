@@ -20,12 +20,6 @@ const router = createRouter({
         { path: 'books/edit/:id', name: 'books-edit', meta: { title: 'Edit Book', activeMenu: '/books', perm: ['books', 'edit'] }, component: () => import('@/views/books/create.vue') },
         { path: 'books/view/:id', name: 'books-view', meta: { title: 'Book Details', activeMenu: '/books', perm: ['books', 'view'] }, component: () => import('@/views/books/view.vue') },
 
-        // Authors (index / create / edit / view)
-        { path: 'authors', name: 'authors', meta: { title: 'Authors', perm: ['authors', 'view'] }, component: () => import('@/views/authors/index.vue') },
-        { path: 'authors/create', name: 'authors-create', meta: { title: 'Create Author', activeMenu: '/authors', perm: ['authors', 'create'] }, component: () => import('@/views/authors/create.vue') },
-        { path: 'authors/edit/:id', name: 'authors-edit', meta: { title: 'Edit Author', activeMenu: '/authors', perm: ['authors', 'edit'] }, component: () => import('@/views/authors/create.vue') },
-        { path: 'authors/view/:id', name: 'authors-view', meta: { title: 'Author Details', activeMenu: '/authors', perm: ['authors', 'view'] }, component: () => import('@/views/authors/view.vue') },
-
         // Revenue (index / create / edit / view)
         { path: 'revenue', name: 'revenue', meta: { title: 'Revenue & Payouts', perm: ['revenue', 'view'] }, component: () => import('@/views/revenue/index.vue') },
         { path: 'revenue/create', name: 'revenue-create', meta: { title: 'Add Revenue Entry', activeMenu: '/revenue', perm: ['revenue', 'create'] }, component: () => import('@/views/revenue/create.vue') },

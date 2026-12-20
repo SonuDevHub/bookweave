@@ -6,7 +6,11 @@ import { AppError } from '../../../utils/AppError.js';
 import { escapeCsvCell, escapeRegex } from '../../../utils/security.js';
 import { calculateRoyaltyMinor } from '../../../utils/money.js';
 import { recordAuditLog } from '../../../middleware/auditLog.js';
-import { parsePaging } from '../admin.utils.js';
+import { listActiveAuthorOptions, parsePaging } from '../admin.utils.js';
+export const getRevenueAuthorOptions = asyncHandler(async (_req, res) => {
+    const data = await listActiveAuthorOptions();
+    return res.status(200).json({ success: true, data });
+});
 export const listAdminRevenue = asyncHandler(async (req, res) => {
     const { page, limit, skip, search } = parsePaging(req.query);
     const authorId = String(req.query.authorId || '').trim();

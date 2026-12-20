@@ -6,8 +6,8 @@ import { AppError } from '../../utils/AppError.js';
 import { serializePublicBook } from '../books/books.service.js';
 export const listPublicAuthors = asyncHandler(async (_req, res) => {
     const [authors, counts] = await Promise.all([
-        Author.find({ isDeleted: { $ne: true } })
-            .select('name slug designation bio profileImage isFeatured websiteUrl socialLinks createdAt')
+        Author.find({ isDeleted: { $ne: true }, showOnWebsite: { $ne: false } })
+            .select('name slug designation bio profileImage isFeatured showOnWebsite websiteUrl socialLinks createdAt')
             .sort({ isFeatured: -1, createdAt: -1 })
             .lean(),
         Book.aggregate([
@@ -38,9 +38,9 @@ export const listPublicAuthors = asyncHandler(async (_req, res) => {
 export const getPublicAuthor = asyncHandler(async (req, res) => {
     const raw = String(req.params.slug).trim().toLowerCase();
     const settings = await getOrCreateSiteSettings();
-    let author = await Author.findOne({ slug: raw, isDeleted: { $ne: true } }).lean();
+    let author = await Author.findOne({ slug: raw, isDeleted: { $ne: true }, showOnWebsite: { $ne: false } }).lean();
     if (!author && /^[a-fA-F0-9]{24}$/.test(raw)) {
-        author = await Author.findOne({ _id: raw, isDeleted: { $ne: true } }).lean();
+        author = await Author.findOne({ _id: raw, isDeleted: { $ne: true }, showOnWebsite: { $ne: false } }).lean();
     }
     if (!author)
         throw AppError.notFound('Author not found.');

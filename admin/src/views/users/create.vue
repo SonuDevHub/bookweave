@@ -59,7 +59,7 @@
         <div class="pagebordersectionheading"><span>Role &amp; Account Status</span></div>
         <el-row :gutter="20">
           <el-col :md="8" :sm="12" :xs="24">
-            <el-form-item label="Author Account (shows in Book Author dropdown &amp; Author Studio)">
+            <el-form-item label="Author Account">
               <el-switch v-model="form.isAuthor" active-text="Author" inactive-text="Reader" />
             </el-form-item>
           </el-col>
@@ -76,12 +76,17 @@
         </el-row>
 
         <el-row v-if="form.isAuthor" :gutter="20">
-          <el-col :md="10" :sm="24" :xs="24">
+          <el-col :md="8" :sm="12" :xs="24">
+            <el-form-item label="Show on Website as Author">
+              <el-switch v-model="form.showOnWebsite" active-text="Shown" inactive-text="Hidden" />
+            </el-form-item>
+          </el-col>
+          <el-col :md="16" :sm="12" :xs="24">
             <el-form-item label="Author Designation">
               <AppInput v-model="form.designation" placeholder="Author, Poet, Educator..." clearable />
             </el-form-item>
           </el-col>
-          <el-col :md="14" :sm="24" :xs="24">
+          <el-col :span="24">
             <el-form-item label="Author Biography">
               <AppInput v-model="form.bio" type="textarea" :rows="3" placeholder="Short biography shown on public author & book pages..." />
             </el-form-item>
@@ -133,6 +138,7 @@ const form = reactive({
   phone: '',
   password: '',
   isAuthor: false,
+  showOnWebsite: true,
   emailVerified: true,
   isBlocked: false,
   preferredLocale: 'en',
@@ -186,6 +192,7 @@ async function loadDetail() {
       phone: u.phone || '',
       password: '',
       isAuthor: Boolean(u.isAuthor),
+      showOnWebsite: u.authorProfile ? u.authorProfile.showOnWebsite !== false : true,
       emailVerified: Boolean(u.emailVerified),
       isBlocked: Boolean(u.isBlocked),
       preferredLocale: u.preferredLocale || 'en',
@@ -213,6 +220,7 @@ async function loadFromEnquiry() {
       email: e.email || '',
       phone: e.phone || '',
       isAuthor: true,
+      showOnWebsite: true,
       emailVerified: true,
       isBlocked: false,
       preferredLocale: e.language === 'hi' || e.locale === 'hi' ? 'hi' : 'en',
@@ -243,6 +251,7 @@ async function submit() {
     fd.append('preferredLocale', form.preferredLocale)
     fd.append('preferredCurrency', form.preferredCurrency)
     if (form.isAuthor) {
+      fd.append('showOnWebsite', String(form.showOnWebsite))
       fd.append('designation', form.designation.trim())
       fd.append('bio', form.bio.trim())
     }

@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { parseBoundedNumber, parseGenresInput } from '../src/modules/books/books.service.js'
 import { revenueInputSchema } from '../src/modules/admin/revenue/adminRevenue.validator.js'
+import { updatePayoutSchema } from '../src/modules/admin/payouts/adminPayouts.validator.js'
+import { ADMIN_MODULES, buildFullPermissions } from '../src/models/Role.js'
 
 describe('book & revenue refactor regression tests', () => {
   it('parseBoundedNumber rejects nullish/non-numeric strings and clamps values', () => {
@@ -49,5 +51,23 @@ describe('book & revenue refactor regression tests', () => {
         royaltyRatePercent: 50,
       })
     ).toThrow()
+  })
+
+  it('removes admin authors RBAC module and enables payout delete permission & edit schema', () => {
+    expect((ADMIN_MODULES as readonly string[]).includes('authors')).toBe(false)
+    const full = buildFullPermissions()
+    expect(full.payouts).toContain('edit')
+    expect(full.payouts).toContain('delete')
+
+    const parsed = updatePayoutSchema.parse({
+      periodLabel: 'Dec 2026',
+      amountMinor: 150000,
+      method: 'upi',
+      status: 'processing',
+      reference: 'UTR123',
+      notes: 'Scheduled',
+    })
+    expect(parsed.amountMinor).toBe(150000)
+    expect(parsed.status).toBe('processing')
   })
 })

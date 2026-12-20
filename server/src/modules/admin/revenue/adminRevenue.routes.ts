@@ -6,6 +6,7 @@ import {
   deleteAdminRevenue,
   exportAdminRevenueCsv,
   getAdminRevenue,
+  getRevenueAuthorOptions,
   listAdminRevenue,
   updateAdminRevenue,
 } from './adminRevenue.controller.js'
@@ -14,6 +15,7 @@ import { revenueInputSchema, revenueUpdateSchema } from './adminRevenue.validato
 const router = Router()
 
 router.get('/', requirePermission('revenue', 'view'), listAdminRevenue)
+router.get('/author-options', requirePermission('revenue', 'view'), getRevenueAuthorOptions)
 router.get('/export', requirePermission('revenue', 'export'), exportAdminRevenueCsv)
 router.get('/:id', requirePermission('revenue', 'view'), getAdminRevenue)
 router.post('/', requirePermission('revenue', 'create'), validate(revenueInputSchema), createAdminRevenue)

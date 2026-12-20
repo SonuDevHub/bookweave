@@ -22,6 +22,7 @@ export interface IAuthor extends Document {
     upiId: string
   }
   isFeatured: boolean
+  showOnWebsite: boolean
   isDeleted: boolean
   createdAt: Date
   updatedAt: Date
@@ -53,6 +54,7 @@ const authorSchema = new Schema<IAuthor>(
       upiId: { type: String, default: '', trim: true },
     },
     isFeatured: { type: Boolean, default: false },
+    showOnWebsite: { type: Boolean, default: true },
     isDeleted: { type: Boolean, default: false },
   },
   { timestamps: true }

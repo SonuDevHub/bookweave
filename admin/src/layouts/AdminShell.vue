@@ -111,7 +111,6 @@ import {
   Star,
   UserCog,
   UserRound,
-  Users,
 } from 'lucide-vue-next'
 import logo from '@/assets/bookweave-logo.png'
 import { useAdminAuthStore } from '@/stores/auth'
@@ -128,7 +127,6 @@ const navGroups = [
     items: [
       { label: 'Dashboard', to: '/', icon: LayoutDashboard, perm: 'dashboard' },
       { label: 'Books & Submissions', to: '/books', icon: BookOpen, perm: 'books' },
-      { label: 'Authors', to: '/authors', icon: Users, perm: 'authors' },
       { label: 'Enquiries', to: '/enquiries', icon: MessageSquare, perm: 'enquiries' },
       { label: 'Reviews', to: '/reviews', icon: Star, perm: 'reviews' },
     ],

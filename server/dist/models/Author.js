@@ -24,6 +24,7 @@ const authorSchema = new Schema({
         upiId: { type: String, default: '', trim: true },
     },
     isFeatured: { type: Boolean, default: false },
+    showOnWebsite: { type: Boolean, default: true },
     isDeleted: { type: Boolean, default: false },
 }, { timestamps: true });
 authorSchema.index({ name: 1 });

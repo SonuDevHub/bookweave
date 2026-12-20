@@ -50,7 +50,9 @@ export const getAdminUser = asyncHandler(async (req, res) => {
         Order.find({ userId: user._id }).sort({ createdAt: -1 }).lean(),
         Review.find({ userId: user._id }).populate('bookId', 'title slug').sort({ createdAt: -1 }).lean(),
         user.authorProfileId
-            ? Author.findById(user.authorProfileId).select('name slug designation bio websiteUrl').lean()
+            ? Author.findById(user.authorProfileId)
+                .select('name slug designation bio websiteUrl showOnWebsite isFeatured')
+                .lean()
             : Promise.resolve(null),
     ]);
     return res
@@ -73,6 +75,7 @@ export const createAdminUser = asyncHandler(async (req, res) => {
         : 'INR';
     const designation = String(req.body.designation || '').trim();
     const bio = String(req.body.bio || '').trim();
+    const showOnWebsite = req.body.showOnWebsite !== 'false' && req.body.showOnWebsite !== false;
     if (name.length < 2)
         throw AppError.badRequest('Name must be at least 2 characters.');
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -106,6 +109,7 @@ export const createAdminUser = asyncHandler(async (req, res) => {
             slug: aSlug,
             designation: designation || 'Author',
             bio,
+            showOnWebsite,
             userId: user._id,
             profileImage,
         });
@@ -184,6 +188,9 @@ export const updateAdminUser = asyncHandler(async (req, res) => {
     }
     const designation = req.body.designation !== undefined ? String(req.body.designation).trim() : undefined;
     const bio = req.body.bio !== undefined ? String(req.body.bio).trim() : undefined;
+    const showOnWebsite = req.body.showOnWebsite !== undefined
+        ? req.body.showOnWebsite !== 'false' && req.body.showOnWebsite !== false
+        : undefined;
     if (user.isAuthor) {
         let authorDoc = user.authorProfileId
             ? await Author.findOne({ _id: user.authorProfileId, isDeleted: { $ne: true } })
@@ -198,6 +205,7 @@ export const updateAdminUser = asyncHandler(async (req, res) => {
                 slug: aSlug,
                 designation: designation || 'Author',
                 bio: bio || '',
+                showOnWebsite: showOnWebsite ?? true,
                 userId: user._id,
                 profileImage: user.profileImage,
             });
@@ -211,6 +219,8 @@ export const updateAdminUser = asyncHandler(async (req, res) => {
                 authorDoc.designation = designation;
             if (bio !== undefined)
                 authorDoc.bio = bio;
+            if (showOnWebsite !== undefined)
+                authorDoc.showOnWebsite = showOnWebsite;
             if (req.file)
                 authorDoc.profileImage = user.profileImage;
             await authorDoc.save();

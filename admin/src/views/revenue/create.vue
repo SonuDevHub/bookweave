@@ -123,7 +123,7 @@ onMounted(async () => {
   detailLoading.value = true
   try {
     const [aRes, bRes] = await Promise.all([
-      adminApi<{ data: any[] }>('/authors?limit=200'),
+      adminApi<{ data: any[] }>('/revenue/author-options'),
       adminApi<{ data: any[] }>('/books?limit=200'),
     ])
     booksRaw.value = bRes.data || []

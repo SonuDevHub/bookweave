@@ -15,7 +15,12 @@ export const createPayoutSchema = z.object({
 })
 
 export const updatePayoutSchema = z.object({
-  status: z.enum(PAYOUT_STATUSES),
+  authorId: objectIdSchema.optional(),
+  periodLabel: z.string().trim().min(2).max(80).optional(),
+  currency: z.enum(CURRENCIES).optional(),
+  amountMinor: z.coerce.number().int().min(1).optional(),
+  method: z.enum(PAYOUT_METHODS).optional(),
+  status: z.enum(PAYOUT_STATUSES).optional(),
   reference: z.string().trim().max(140).optional(),
   notes: z.string().trim().max(1000).optional(),
 })

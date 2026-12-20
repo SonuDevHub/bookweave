@@ -34,6 +34,7 @@
 
               <el-row :gutter="20">
                 <el-col :md="6" :sm="12" :xs="24"><el-form-item label="Account Type"><StatusTag :status="user.isAuthor ? 'info' : 'pending'" :label="user.isAuthor ? 'Author' : 'Reader'" /></el-form-item></el-col>
+                <el-col v-if="user.isAuthor" :md="6" :sm="12" :xs="24"><el-form-item label="Website Author Profile"><StatusTag :status="user.authorProfile?.showOnWebsite !== false ? 'positive' : 'pending'" :label="user.authorProfile?.showOnWebsite !== false ? 'Shown' : 'Hidden'" /></el-form-item></el-col>
                 <el-col :md="6" :sm="12" :xs="24"><el-form-item label="Email Verification"><StatusTag :status="user.emailVerified ? 'positive' : 'pending'" :label="user.emailVerified ? 'Verified' : 'Unverified'" /></el-form-item></el-col>
                 <el-col :md="6" :sm="12" :xs="24"><el-form-item label="Phone"><span class="view-value">{{ user.phone || 'NA' }}</span></el-form-item></el-col>
                 <el-col :md="6" :sm="12" :xs="24"><el-form-item label="Locale / Currency"><span class="view-value">{{ user.preferredLocale || 'en' }} · {{ user.preferredCurrency || 'INR' }}</span></el-form-item></el-col>

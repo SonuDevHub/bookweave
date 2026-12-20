@@ -3,7 +3,6 @@ import mongoose, { Schema, type Document, type Types } from 'mongoose'
 export const ADMIN_MODULES = [
   'dashboard',
   'books',
-  'authors',
   'enquiries',
   'revenue',
   'payouts',
@@ -31,10 +30,9 @@ export interface ModulePermissionMeta {
 export const ADMIN_MODULE_META: ModulePermissionMeta[] = [
   { key: 'dashboard', label: 'Dashboard', description: 'KPI metrics and activity summary', actions: ['view'] },
   { key: 'books', label: 'Books & Submissions', description: 'Catalogue CRUD, PDFs & review decisions', actions: ['view', 'create', 'edit', 'delete', 'approve'] },
-  { key: 'authors', label: 'Authors', description: 'Author directory and profiles', actions: ['view', 'create', 'edit', 'delete'] },
   { key: 'enquiries', label: 'Enquiries', description: 'Author publishing enquiries', actions: ['view', 'edit', 'delete', 'export'] },
   { key: 'revenue', label: 'Revenue Ledger', description: 'Monthly royalty entries across channels', actions: ['view', 'create', 'edit', 'delete', 'export'] },
-  { key: 'payouts', label: 'Payouts', description: 'Author payout settlements', actions: ['view', 'create', 'edit', 'approve'] },
+  { key: 'payouts', label: 'Payouts', description: 'Author payout settlements', actions: ['view', 'create', 'edit', 'delete', 'approve'] },
   { key: 'orders', label: 'Orders & Invoices', description: 'Order confirmation & PDF invoices', actions: ['view', 'edit', 'approve', 'export'] },
   { key: 'reviews', label: 'Reviews', description: 'Reader review moderation', actions: ['view', 'approve', 'delete'] },
   { key: 'users', label: 'Users', description: 'Registered readers & authors', actions: ['view', 'create', 'edit'] },

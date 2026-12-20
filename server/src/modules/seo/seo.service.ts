@@ -58,7 +58,7 @@ export async function buildSitemapXml(): Promise<string> {
       .select('slug updatedAt publishedAt')
       .sort({ publishedAt: -1 })
       .lean(),
-    Author.find({ isDeleted: { $ne: true }, slug: { $exists: true, $ne: '' } })
+    Author.find({ isDeleted: { $ne: true }, showOnWebsite: { $ne: false }, slug: { $exists: true, $ne: '' } })
       .select('slug updatedAt')
       .sort({ updatedAt: -1 })
       .lean(),
@@ -307,7 +307,7 @@ export async function renderSeoHtml(pathname: string, template: string): Promise
   const authorMatch = cleanPath.match(/^\/authors\/([^/]+)$/)
   if (authorMatch) {
     const rawSlug = decodeURIComponent(authorMatch[1]).toLowerCase()
-    const author = await Author.findOne({ slug: rawSlug, isDeleted: { $ne: true } }).lean()
+    const author = await Author.findOne({ slug: rawSlug, isDeleted: { $ne: true }, showOnWebsite: { $ne: false } }).lean()
     if (!author) {
       return {
         statusCode: 404,
