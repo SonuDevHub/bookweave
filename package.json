@@ -8,7 +8,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "postinstall": "npm --prefix server install --omit=dev",
+    "postinstall": "npm run install:all && npm run build",
     "dev": "node -e \"const {spawn}=require('child_process');const run=(c,a)=>spawn(c,a,{stdio:'inherit',shell:true});const p=[run('npm',['--prefix','server','run','dev']),run('npm',['--prefix','web','run','dev']),run('npm',['--prefix','admin','run','dev'])];const stop=()=>{p.forEach(x=>x.kill());process.exit(0)};process.on('SIGINT',stop);process.on('SIGTERM',stop);\"",
     "dev:server": "npm --prefix server run dev",
     "dev:web": "npm --prefix web run dev",
