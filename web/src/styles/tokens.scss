@@ -1,0 +1,58 @@
+:root {
+  /* BookWeave Brand Palette */
+  --bw-primary: #5e7f49;
+  --bw-primary-hover: #49673a;
+  --bw-primary-active: #3d5630;
+  --bw-primary-soft: #eef3ea;
+  --bw-secondary: #40899b;
+  --bw-secondary-hover: #327383;
+  --bw-secondary-soft: #eaf3f5;
+
+  /* Editorial Surfaces */
+  --bw-cream: #f7eedc;
+  --bw-cream-subtle: #fbf7ee;
+  --bw-bg: #ffffff;
+  --bw-surface: #ffffff;
+  --bw-surface-muted: #f5f6f3;
+  --bw-ink: #263329;
+  --bw-text: #38463c;
+  --bw-muted: #616d64;
+  --bw-border: #e3e5de;
+  --bw-border-strong: #c8cec1;
+
+  /* Status Colors */
+  --bw-success: #2f7d52;
+  --bw-success-soft: #eaf5ef;
+  --bw-warning: #9e6b1b;
+  --bw-warning-soft: #fcf4e4;
+  --bw-danger: #b43c3c;
+  --bw-danger-soft: #fbecec;
+
+  /* Typography — Newsreader (editorial display) + DM Sans (UI/body) */
+  --bw-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --bw-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Full-bleed responsive container (bands always span 100% viewport width) */
+  --bw-container: 1360px;
+  --bw-gutter: clamp(16px, 3vw, 40px);
+
+  /* Slightly rounded production radii */
+  --bw-radius-xs: 5px;
+  --bw-radius-sm: 8px;
+  --bw-radius: 10px;
+  --bw-radius-lg: 14px;
+  --bw-radius-xl: 18px;
+  --bw-radius-pill: 9999px;
+
+  /* Layered crisp elevation */
+  --bw-shadow-xs: 0 1px 2px rgba(38, 51, 41, 0.05);
+  --bw-shadow-sm: 0 2px 6px rgba(38, 51, 41, 0.06), 0 1px 2px rgba(38, 51, 41, 0.04);
+  --bw-shadow-md: 0 10px 28px rgba(38, 51, 41, 0.08), 0 2px 6px rgba(38, 51, 41, 0.04);
+  --bw-shadow-lg: 0 18px 46px rgba(38, 51, 41, 0.12), 0 4px 12px rgba(38, 51, 41, 0.06);
+  --bw-shadow-book: 0 14px 32px rgba(38, 51, 41, 0.16), 0 3px 8px rgba(38, 51, 41, 0.08);
+
+  /* Motion */
+  --bw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bw-duration-fast: 160ms;
+  --bw-duration: 280ms;
+}

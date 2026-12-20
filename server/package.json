@@ -1,35 +1,54 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "description": "BookWeave backend API",
-  "main": "server.js",
+  "name": "bookweave-server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs'),p=require('path');const src=p.resolve('src/templates');const dst=p.resolve('dist/templates');if(fs.existsSync(src)){fs.mkdirSync(dst,{recursive:true});fs.cpSync(src,dst,{recursive:true});}\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "migrate": "node dist/scripts/migrateLegacyData.js",
+    "migrate:dry": "node dist/scripts/migrateLegacyData.js --dry-run",
+    "admin:create": "node dist/scripts/createAdmin.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cloudinary": "^2.11.0",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.9",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.7.2",
-    "file-type": "^22.3.0",
-    "helmet": "^8.3.0",
-    "joi": "^18.3.2",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.11.4",
-    "multer": "^2.5.0",
-    "nodemailer": "^10.2.1"
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.7.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "file-type": "^20.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.15.0",
+    "multer": "^2.0.0",
+    "nodemailer": "^7.0.3",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.17.1",
+    "zod": "^3.25.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.15.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pdfkit": "^0.13.9",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.1.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
   }
 }

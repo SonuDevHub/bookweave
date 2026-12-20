@@ -1,0 +1,120 @@
+/* Element Plus token alignment to BookWeave brand system */
+:root {
+  --el-color-primary: #5e7f49;
+  --el-color-primary-light-3: #7e9a6c;
+  --el-color-primary-light-5: #9fb490;
+  --el-color-primary-light-7: #c2d0b7;
+  --el-color-primary-light-8: #d6e0cf;
+  --el-color-primary-light-9: #eef3ea;
+  --el-color-primary-dark-2: #49673a;
+
+  --el-color-success: #2f7d52;
+  --el-color-warning: #9e6b1b;
+  --el-color-danger: #b43c3c;
+  --el-color-info: #40899b;
+
+  --el-font-family: var(--bw-font-sans);
+  --el-text-color-primary: #263329;
+  --el-text-color-regular: #38463c;
+  --el-text-color-secondary: #616d64;
+  --el-border-color: #e3e5de;
+  --el-border-color-light: #eceee8;
+  --el-border-color-lighter: #f1f2ee;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #ffffff;
+  --el-fill-color-light: #fbf7ee;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+}
+
+.el-button {
+  font-family: var(--bw-font-sans);
+  font-weight: 600;
+  border-radius: 8px;
+  letter-spacing: 0.005em;
+  transition: transform 120ms ease, background-color var(--bw-duration-fast) var(--bw-ease), border-color var(--bw-duration-fast) var(--bw-ease), box-shadow var(--bw-duration-fast) var(--bw-ease);
+}
+
+.el-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.el-button--primary {
+  --el-button-bg-color: #5e7f49;
+  --el-button-border-color: #5e7f49;
+  --el-button-hover-bg-color: #49673a;
+  --el-button-hover-border-color: #49673a;
+  --el-button-active-bg-color: #3d5630;
+  --el-button-active-border-color: #3d5630;
+}
+
+.el-button--large {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14.5px;
+}
+
+.el-card {
+  border: 1px solid var(--bw-border);
+  border-radius: var(--bw-radius-lg);
+  box-shadow: var(--bw-shadow-xs);
+}
+
+.el-dialog {
+  border-radius: var(--bw-radius-lg);
+  box-shadow: var(--bw-shadow-lg);
+}
+
+.el-dialog__title {
+  font-family: var(--bw-font-serif);
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--bw-ink);
+}
+
+.el-form-item__label {
+  font-weight: 600;
+  color: var(--bw-ink);
+  font-size: 13px;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px var(--bw-border) inset;
+  border-radius: 8px;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--bw-primary) inset, 0 0 0 3px rgba(94, 127, 73, 0.14);
+}
+
+.el-tabs__item {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.el-tabs__item.is-active,
+.el-tabs__item:hover {
+  color: var(--bw-primary);
+}
+
+.el-tabs__active-bar {
+  background-color: var(--bw-primary);
+}
+
+.el-rate .el-rate__icon {
+  margin-right: 2px;
+}
+
+.el-tag {
+  border-radius: var(--bw-radius-pill);
+  font-weight: 600;
+}
+
+.el-message {
+  border-radius: 10px;
+  box-shadow: var(--bw-shadow-md);
+}

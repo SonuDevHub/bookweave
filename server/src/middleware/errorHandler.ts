@@ -1,0 +1,81 @@
+import type { NextFunction, Request, Response } from 'express'
+import mongoose from 'mongoose'
+import { MulterError } from 'multer'
+import { AppError } from '../utils/AppError.js'
+
+export function errorHandler(err: unknown, req: Request, res: Response, next: NextFunction): void {
+  if (res.headersSent) {
+    next(err)
+    return
+  }
+
+  if (err instanceof AppError) {
+    res.status(err.statusCode).json({
+      success: false,
+      code: err.code,
+      message: err.message,
+      ...(err.details ? { details: err.details } : {}),
+    })
+    return
+  }
+
+  if (err instanceof MulterError) {
+    const message =
+      err.code === 'LIMIT_FILE_SIZE'
+        ? 'Uploaded file exceeds the maximum allowed size.'
+        : err.message || 'File upload failed.'
+    res.status(400).json({ success: false, code: 'UPLOAD_ERROR', message })
+    return
+  }
+
+  if (err instanceof SyntaxError && 'body' in err) {
+    res.status(400).json({
+      success: false,
+      code: 'INVALID_JSON',
+      message: 'Invalid JSON request body.',
+    })
+    return
+  }
+
+  if (err instanceof mongoose.Error.ValidationError) {
+    const first = Object.values(err.errors)[0]?.message || 'Validation failed.'
+    res.status(400).json({ success: false, code: 'VALIDATION_ERROR', message: first })
+    return
+  }
+
+  if (err instanceof mongoose.Error.CastError) {
+    res.status(400).json({
+      success: false,
+      code: 'INVALID_ID',
+      message: 'Invalid resource identifier.',
+    })
+    return
+  }
+
+  const mongoErr = err as { code?: number; message?: string }
+  if (mongoErr?.code === 11000) {
+    res.status(409).json({
+      success: false,
+      code: 'DUPLICATE_RESOURCE',
+      message: 'A record with this unique value already exists.',
+    })
+    return
+  }
+
+  if (mongoErr?.message === 'Not allowed by CORS') {
+    res.status(403).json({
+      success: false,
+      code: 'CORS_FORBIDDEN',
+      message: 'Origin not allowed by CORS.',
+    })
+    return
+  }
+
+  console.error(`[Error] ${req.method} ${req.originalUrl}`, err)
+
+  res.status(500).json({
+    success: false,
+    code: 'INTERNAL_ERROR',
+    message: 'An unexpected server error occurred.',
+  })
+}

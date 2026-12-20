@@ -1,0 +1,16 @@
+{
+  "name": "BookWeave — Independent Book Publishing",
+  "short_name": "BookWeave",
+  "description": "Publish your book, track royalties, and read curated digital editions online.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7ee",
+  "theme_color": "#5e7f49",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
