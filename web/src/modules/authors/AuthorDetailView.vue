@@ -92,7 +92,8 @@ onMounted(async () => {
   width: 180px !important;
   height: 180px !important;
   font-size: 64px !important;
-  border-radius: var(--bw-radius-lg) !important;
+  border-radius: 2px !important;
+  border: 1px solid var(--bw-border);
 }
 
 .bw-author-hero__bio {

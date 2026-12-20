@@ -11,6 +11,6 @@
 <script setup lang="ts">
 import { useReveal } from '@/composables/useReveal'
 
-defineProps<{ delay?: 0 | 1 | 2 | 3 }>()
+defineProps<{ delay?: 0 | 1 | 2 | 3 | 4 }>()
 const { elRef, visible } = useReveal()
 </script>

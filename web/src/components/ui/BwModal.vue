@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
 .bw-modal__title {
   font-family: var(--bw-font-serif);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--bw-ink);
   line-height: 1.25;
 }
@@ -140,20 +140,47 @@ onBeforeUnmount(() => {
 }
 
 .bw-modal__close {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 7px;
+  border-radius: 50%;
   background: transparent;
   color: var(--bw-muted);
   cursor: pointer;
   flex-shrink: 0;
+  transition: background 160ms ease, color 160ms ease;
 
   &:hover {
-    background: var(--bw-surface-muted);
+    background: var(--bw-cream);
     color: var(--bw-ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .bw-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .bw-modal__panel {
+    max-width: 100% !important;
+    max-height: 88vh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+  }
+
+  .bw-modal__header {
+    padding: 18px 20px 14px;
+  }
+
+  .bw-modal__body {
+    padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .bw-modal__footer {
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
   }
 }
 

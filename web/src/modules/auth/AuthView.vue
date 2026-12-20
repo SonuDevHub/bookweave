@@ -147,8 +147,8 @@ async function handleResetSubmit() {
   min-height: calc(100vh - 70px);
   display: grid;
   place-items: center;
-  padding: 44px 18px;
-  background: linear-gradient(180deg, var(--bw-cream) 0%, var(--bw-cream-subtle) 100%);
+  padding: 40px 18px;
+  background: var(--bw-cream);
 }
 
 .bw-auth-card {
@@ -156,13 +156,20 @@ async function handleResetSubmit() {
   max-width: 440px;
   background: #fff;
   border: 1px solid var(--bw-border);
-  border-radius: var(--bw-radius-xl);
+  border-radius: var(--bw-radius-lg);
   padding: 38px 34px;
-  box-shadow: var(--bw-shadow-md);
+  box-shadow: var(--bw-shadow-sm);
 
   h1 {
-    font-size: 30px;
+    font-size: clamp(28px, 5vw, 32px);
+    font-weight: 400;
     line-height: 1.15;
+  }
+}
+
+@media (max-width: 480px) {
+  .bw-auth-card {
+    padding: 28px 22px;
   }
 }
 

@@ -236,7 +236,14 @@ const content = computed(() => DOCS[props.doc] || DOCS.privacy)
   .bw-legal-nav {
     position: static;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+
+    &::-webkit-scrollbar { display: none; }
+    .bw-legal-nav__link { white-space: nowrap; flex-shrink: 0; }
   }
 }
 </style>

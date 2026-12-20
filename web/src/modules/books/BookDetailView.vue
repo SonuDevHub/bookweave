@@ -229,6 +229,20 @@
           </div>
         </section>
 
+        <!-- Sticky Mobile Bottom CTA Bar -->
+        <div v-if="book.hasEbook" class="bw-mobile-cta-bar">
+          <div class="bw-mobile-cta-bar__price">
+            <small>{{ book.isFree ? 'Free Edition' : 'Digital eBook' }}</small>
+            <strong class="bw-tabular">{{ priceLabel }}</strong>
+          </div>
+          <BwButton v-if="canReadFull" :to="`/read/${book.slug}`" variant="primary" size="md">
+            <BookOpen :size="15" /> {{ t('books.readOnline') }}
+          </BwButton>
+          <BwButton v-else :to="`/checkout/${book.slug}`" variant="primary" size="md">
+            {{ book.isFree ? 'Read Free' : t('books.getEbook') }}
+          </BwButton>
+        </div>
+
         <BwModal v-model="reviewDialog" title="Write a Review" subtitle="Share an honest reflection for fellow readers." width="520px">
           <div class="bw-review-form">
             <div>
@@ -878,14 +892,60 @@ onMounted(loadPage)
   }
 }
 
+.bw-mobile-cta-bar {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .bw-detail,
   .bw-detail-skel {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .bw-detail__cover-col { max-width: 260px; }
+  .bw-detail__cover-col { max-width: 240px; }
   .bw-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bw-rating-summary { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .bw-book-page {
+    padding-bottom: 84px;
+  }
+
+  .bw-mobile-cta-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--bw-border);
+    box-shadow: 0 -6px 20px rgba(38, 51, 41, 0.08);
+  }
+
+  .bw-mobile-cta-bar__price {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    small {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bw-muted);
+    }
+
+    strong {
+      font-size: 18px;
+      color: var(--bw-ink);
+    }
+  }
 }
 </style>

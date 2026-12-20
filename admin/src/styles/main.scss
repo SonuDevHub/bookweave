@@ -10,7 +10,7 @@
   --bw-cream-subtle: #fbf7ee;
   --bw-ink: #263329;
   --bw-text: #313d34;
-  --bw-muted: #616d64;
+  --bw-muted: #68736b;
   --bw-border: #d8ddd3;
   --bw-border-light: #e7eae3;
   --bw-surface: #ffffff;
@@ -26,9 +26,9 @@
   --business-text: var(--bw-ink);
   --business-surface: #ffffff;
 
-  /* Typography */
-  --bw-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --bw-font-serif: 'Newsreader', Georgia, serif;
+  /* Typography — aligned with BookWeave web (Georgia + Inter + Devanagari fallback) */
+  --bw-font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bw-font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
 
   /* Elevation & Motion */
   --bw-shadow-xs: 0 1px 2px rgba(38, 51, 41, 0.05);
@@ -49,7 +49,7 @@
   --el-font-family: var(--bw-font-sans);
   --el-text-color-primary: #263329;
   --el-text-color-regular: #313d34;
-  --el-text-color-secondary: #616d64;
+  --el-text-color-secondary: #68736b;
   --el-border-color: #d8ddd3;
   --el-border-color-light: #e7eae3;
   --el-border-radius-base: 8px;
@@ -67,7 +67,10 @@ body {
   font-size: 14px;
   color: var(--bw-text);
   background: var(--bw-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -110,8 +113,8 @@ a {
   margin: 0;
   font-family: var(--bw-font-serif);
   font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: 1.2;
   color: var(--bw-ink);
 }
@@ -458,7 +461,7 @@ a {
 .el-dialog.business-dialog .el-dialog__title {
   font-family: var(--bw-font-serif);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--bw-ink);
 }
 

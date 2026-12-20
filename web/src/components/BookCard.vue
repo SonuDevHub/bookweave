@@ -93,9 +93,19 @@ async function onToggleWishlist(e: Event) {
   height: 100%;
 }
 
-.bw-book-card__link:hover .bw-book-cover-frame {
-  transform: translateY(-5px);
-  box-shadow: var(--bw-shadow-book);
+@media (hover: hover) {
+  .bw-book-card__link:hover .bw-book-cover-frame {
+    transform: translateY(-5px);
+    box-shadow: var(--bw-shadow-book);
+  }
+
+  .bw-book-card__link:hover .bw-book-cover-frame img {
+    transform: scale(1.03);
+  }
+}
+
+.bw-book-card__link:active .bw-book-cover-frame {
+  transform: scale(0.985);
 }
 
 .bw-book-card__placeholder {
@@ -113,10 +123,10 @@ async function onToggleWishlist(e: Event) {
 
 .bw-book-card__wish {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 34px;
-  height: 34px;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(38, 51, 41, 0.1);
   background: rgba(255, 255, 255, 0.94);
@@ -126,7 +136,7 @@ async function onToggleWishlist(e: Event) {
   place-items: center;
   cursor: pointer;
   box-shadow: var(--bw-shadow-xs);
-  transition: transform 160ms var(--bw-ease), color 160ms var(--bw-ease), background 160ms ease;
+  transition: transform 180ms var(--bw-ease), color 180ms var(--bw-ease), background 180ms ease;
 
   &:hover {
     transform: scale(1.08);
@@ -134,8 +144,17 @@ async function onToggleWishlist(e: Event) {
     background: #fff;
   }
 
+  &:active {
+    transform: scale(0.92);
+  }
+
   &.is-saved {
     color: var(--bw-danger);
+  }
+
+  @media (max-width: 640px) {
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -200,15 +219,21 @@ async function onToggleWishlist(e: Event) {
 .bw-book-card__title {
   margin: 5px 0 0;
   font-family: var(--bw-font-serif);
-  font-size: 18.5px;
-  font-weight: 500;
-  line-height: 1.24;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.28;
   color: var(--bw-ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  transition: color 150ms ease;
+  transition: color 180ms ease;
+}
+
+@media (max-width: 640px) {
+  .bw-book-card__title {
+    font-size: 15.5px;
+  }
 }
 
 .bw-book-card__link:hover .bw-book-card__title {

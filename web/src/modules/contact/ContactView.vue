@@ -1,52 +1,46 @@
 <template>
   <div>
-    <section class="bw-page-head">
-      <div class="bw-container">
-        <p class="bw-eyebrow">Publication Enquiry</p>
-        <h1>Tell us about yourself &amp; your book.</h1>
+    <section class="bw-page-head bw-page-head--centered">
+      <div class="bw-container bw-container--narrow">
+        <p class="bw-eyebrow bw-eyebrow--sage">Publication Enquiry</p>
+        <h1>Tell us about your book.</h1>
         <p class="bw-lead">
-          Share your details, manuscript info, and publishing goals. Our team will review your submission, contact you personally, and create your BookWeave account and book.
+          Share your details, manuscript info, and publishing goals. Our team reviews every submission, contacts you personally, and creates your author account and book.
         </p>
       </div>
     </section>
 
     <section class="bw-section bw-section--compact">
-      <div class="bw-container bw-contact-layout">
-        <aside class="bw-contact-info">
-          <div class="bw-contact-info__card">
-            <h2 class="bw-serif">Direct Desk</h2>
-            <p class="bw-muted">Prefer a quick conversation before submitting your manuscript?</p>
-            <ul>
-              <li><Mail :size="16" /> <a href="mailto:contact@thebookweave.com">contact@thebookweave.com</a></li>
-              <li><MessageCircle :size="16" /> <a href="https://wa.me/918929818310" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li>
-              <li><Clock :size="16" /> <span>Typical reply within 1 business day</span></li>
-            </ul>
+      <div class="bw-container bw-contact-wrap">
+        <div v-if="submitted" class="bw-submitted">
+          <span class="bw-submitted__icon"><CheckCircle2 :size="30" /></span>
+          <h2>Enquiry received</h2>
+          <p class="bw-muted">
+            Thank you for reaching out to BookWeave. Our editorial team will contact you personally and set up your account and book.
+          </p>
+          <div class="bw-submitted__actions">
+            <BwButton to="/books" variant="primary" size="lg">Explore Books</BwButton>
+            <BwButton variant="neutral" size="lg" @click="resetForm">Send another</BwButton>
           </div>
-          <div class="bw-contact-info__card is-cream">
-            <h3 class="bw-serif">How onboarding works</h3>
-            <ol class="bw-onboard-steps">
-              <li>Submit this form with your details &amp; book info.</li>
-              <li>Our editorial desk reviews and contacts you personally.</li>
-              <li>We create your author account, add your book, and send your login details.</li>
-            </ol>
-            <BwButton to="/login" variant="neutral" block>Already have an account? Sign in</BwButton>
-          </div>
-        </aside>
+        </div>
 
-        <div class="bw-surface-card bw-contact-form-wrap">
-          <div v-if="submitted" class="bw-submitted">
-            <span class="bw-submitted__icon"><CheckCircle2 :size="30" /></span>
-            <h2 class="bw-serif">Enquiry received</h2>
-            <p class="bw-muted">Thank you for reaching out to BookWeave. Our editorial team will contact you shortly.</p>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px">
-              <BwButton to="/books" variant="primary">Explore Books</BwButton>
-              <BwButton variant="neutral" @click="resetForm">Send another</BwButton>
+        <template v-else>
+          <div class="bw-contact-intro">
+            <div>
+              <h2>Your project details</h2>
+              <p>Fields marked with * are required. Reply typically within 1 business day.</p>
+            </div>
+            <div class="bw-contact-direct">
+              <a href="mailto:contact@thebookweave.com"><Mail :size="15" /> Email Desk</a>
+              <a href="https://wa.me/918929818310" target="_blank" rel="noopener noreferrer"><MessageCircle :size="15" /> WhatsApp</a>
             </div>
           </div>
 
-          <form v-else class="bw-form" @submit.prevent="handleSubmit">
-            <div class="bw-form-section">
-              <h2 class="bw-form-section__title">1. About You</h2>
+          <form class="bw-form" @submit.prevent="handleSubmit">
+            <!-- 01 — About You -->
+            <fieldset class="bw-fieldset">
+              <legend class="bw-legend">01 — About you</legend>
+
               <div class="bw-form-grid">
                 <BwInput v-model="form.authorName" label="Full Name" placeholder="Your full name" required />
                 <BwInput v-model="form.email" type="email" label="Email Address" placeholder="you@example.com" required />
@@ -71,13 +65,15 @@
                 label="Short Author Bio (optional)"
                 placeholder="Tell readers a little about yourself, your background, or writing journey..."
               />
-            </div>
+            </fieldset>
 
-            <div class="bw-form-section">
-              <h2 class="bw-form-section__title">2. About Your Book</h2>
+            <!-- 02 — About Your Book -->
+            <fieldset class="bw-fieldset">
+              <legend class="bw-legend">02 — About your book</legend>
+
               <div class="bw-form-grid">
                 <BwInput v-model="form.bookTitle" label="Working Book Title" placeholder="Title of your book" required />
-                <BwSelect v-model="form.genre" label="Genre" placeholder="Select genre" :options="genreOptions" clearable />
+                <BwSelect v-model="form.genre" label="Genre" placeholder="Choose a genre" :options="genreOptions" clearable />
               </div>
 
               <div class="bw-form-grid">
@@ -99,20 +95,28 @@
                 <BwSelect v-model="form.isbnStatus" label="ISBN Status" placeholder="Select option" :options="isbnOptions" clearable />
                 <BwSelect v-model="form.targetLaunchTimeline" label="Target Launch Timeline" placeholder="When do you want to publish?" :options="timelineOptions" clearable />
               </div>
-            </div>
+            </fieldset>
 
-            <div class="bw-form-section">
-              <h2 class="bw-form-section__title">3. Services &amp; Project Details</h2>
-              <div>
-                <label class="bw-field-label">Services you're interested in</label>
-                <div class="bw-svc-checks">
-                  <label v-for="s in serviceOptions" :key="s" class="bw-check-pill" :class="{ 'is-checked': form.services.includes(s) }">
-                    <input type="checkbox" :value="s" v-model="form.services" hidden />
-                    <span>{{ s }}</span>
-                  </label>
-                </div>
+            <!-- 03 — Services -->
+            <fieldset class="bw-fieldset">
+              <legend class="bw-legend">03 — How can we help?</legend>
+              <p class="bw-fieldset-hint">Select any services you would like to discuss.</p>
+              <div class="bw-svc-list">
+                <label
+                  v-for="s in serviceOptions"
+                  :key="s"
+                  class="bw-svc-check"
+                  :class="{ 'is-checked': form.services.includes(s) }"
+                >
+                  <input type="checkbox" :value="s" v-model="form.services" />
+                  <span>{{ s }}</span>
+                </label>
               </div>
+            </fieldset>
 
+            <!-- 04 — Anything else -->
+            <fieldset class="bw-fieldset">
+              <legend class="bw-legend">04 — Anything else?</legend>
               <BwInput
                 v-model="form.message"
                 type="textarea"
@@ -122,15 +126,28 @@
                 placeholder="Share a short summary of your book, target audience, or any questions for our editorial team..."
                 required
               />
-            </div>
+              <p class="bw-char-count bw-tabular">{{ form.message.length }}/5000</p>
+            </fieldset>
 
-            <div>
-              <BwButton variant="primary" size="lg" native-type="submit" :loading="submitting">
-                Submit Publication Enquiry
+            <!-- Submit -->
+            <div class="bw-submit-band">
+              <BwButton variant="primary" size="lg" native-type="submit" :loading="submitting" class="bw-submit-btn">
+                Send your enquiry
+                <ArrowRight :size="16" />
               </BwButton>
+
+              <p class="bw-submit-note">
+                <CheckCircle2 :size="15" />
+                <span>Our team will contact you personally and create your BookWeave account &amp; book listing.</span>
+              </p>
+
+              <p class="bw-signin-hint">
+                Already have an account?
+                <RouterLink to="/login">Sign in to Author Studio</RouterLink>
+              </p>
             </div>
           </form>
-        </div>
+        </template>
       </div>
     </section>
   </div>
@@ -138,7 +155,7 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { CheckCircle2, Clock, Mail, MessageCircle } from 'lucide-vue-next'
+import { ArrowRight, CheckCircle2, Mail, MessageCircle } from 'lucide-vue-next'
 import { ElMessage } from 'element-plus'
 import { apiRequest } from '@/api/client'
 import BwInput from '@/components/ui/BwInput.vue'
@@ -271,6 +288,7 @@ async function handleSubmit() {
     })
     submitted.value = true
     ElMessage.success('Your publication enquiry has been received.')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err: any) {
     ElMessage.error(err?.message || 'Unable to submit enquiry.')
   } finally {
@@ -280,149 +298,196 @@ async function handleSubmit() {
 </script>
 
 <style scoped lang="scss">
-.bw-contact-layout {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 28px;
-  align-items: start;
+.bw-contact-wrap {
+  max-width: 780px;
 }
 
-.bw-contact-info {
+.bw-contact-intro {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--bw-border);
 
-.bw-contact-info__card {
-  padding: 24px;
-  border-radius: var(--bw-radius-lg);
-  border: 1px solid var(--bw-border);
-  background: #fff;
-  box-shadow: var(--bw-shadow-xs);
+  h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 400;
+  }
 
-  &.is-cream { background: var(--bw-cream-subtle); }
-
-  h2 { font-size: 24px; }
-  h3 { font-size: 21px; }
-  p { margin: 8px 0 18px; font-size: 14px; line-height: 1.6; }
-
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  p {
+    margin: 6px 0 0;
     font-size: 14px;
-
-    li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--bw-text);
-
-      svg { color: var(--bw-primary); flex-shrink: 0; }
-      a:hover { color: var(--bw-primary); }
-    }
+    color: var(--bw-muted);
   }
 }
 
-.bw-contact-form-wrap {
-  padding: 32px;
+.bw-contact-direct {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--bw-primary);
+
+    &:hover {
+      color: var(--bw-primary-hover);
+      text-decoration: underline;
+    }
+  }
 }
 
 .bw-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
-.bw-form-section {
+.bw-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--bw-border);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--bw-border);
+  gap: 18px;
 
-  &:last-of-type {
-    padding-bottom: 0;
-    border-bottom: 0;
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
 }
 
-.bw-form-section__title {
-  margin: 0;
-  font-family: var(--bw-font-serif);
-  font-size: 20px;
+.bw-legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--bw-ink);
 }
 
-.bw-onboard-steps {
-  margin: 10px 0 18px;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.5;
+.bw-fieldset-hint {
+  margin: -6px 0 0;
+  font-size: 14px;
   color: var(--bw-muted);
 }
 
 .bw-form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
-.bw-field-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--bw-ink);
-  margin-bottom: 8px;
+.bw-svc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
 }
 
-.bw-svc-checks {
+.bw-svc-check {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.bw-check-pill {
-  padding: 8px 14px;
-  border-radius: var(--bw-radius-sm);
-  border: 1px solid var(--bw-border-strong);
-  background: #fff;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--bw-text);
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--bw-border);
+  font-size: 14px;
+  color: var(--bw-ink);
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: color 160ms ease;
 
-  &:hover { border-color: var(--bw-primary); }
+  input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--bw-primary);
+    cursor: pointer;
+  }
+
   &.is-checked {
-    background: var(--bw-primary-soft);
-    border-color: var(--bw-primary);
-    color: var(--bw-primary-hover);
+    color: var(--bw-primary);
     font-weight: 600;
   }
 }
 
+.bw-char-count {
+  margin: -10px 0 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--bw-muted);
+}
+
+.bw-submit-band {
+  border-top: 1px solid var(--bw-border);
+  padding-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.bw-submit-note {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bw-muted);
+
+  svg {
+    color: var(--bw-primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.bw-signin-hint {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--bw-muted);
+
+  a {
+    color: var(--bw-primary);
+    font-weight: 600;
+    margin-left: 4px;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
 .bw-submitted {
-  padding: 40px 20px;
+  padding: 56px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 
-  h2 { font-size: 28px; }
-  p { margin: 0; max-width: 420px; }
+  h2 {
+    font-size: 32px;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
 }
 
 .bw-submitted__icon {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: var(--bw-success-soft);
   color: var(--bw-success);
@@ -430,8 +495,22 @@ async function handleSubmit() {
   place-items: center;
 }
 
-@media (max-width: 860px) {
-  .bw-contact-layout { grid-template-columns: 1fr; }
-  .bw-form-grid { grid-template-columns: 1fr; }
+.bw-submitted__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .bw-form-grid,
+  .bw-svc-list {
+    grid-template-columns: 1fr;
+  }
+
+  .bw-submit-btn {
+    width: 100%;
+  }
 }
 </style>

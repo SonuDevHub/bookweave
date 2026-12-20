@@ -17,7 +17,7 @@ export function useReveal(threshold = 0.12) {
           observer?.disconnect()
         }
       },
-      { threshold, rootMargin: '0px 0px -24px 0px' }
+      { threshold, rootMargin: '0px 0px -30px 0px' }
     )
     observer.observe(elRef.value)
   })

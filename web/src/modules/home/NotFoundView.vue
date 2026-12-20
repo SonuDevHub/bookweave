@@ -31,6 +31,7 @@ import BwButton from '@/components/ui/BwButton.vue'
 
   h1 {
     font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 400;
     margin-bottom: 14px;
   }
 

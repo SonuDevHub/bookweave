@@ -61,52 +61,89 @@
         </template>
 
         <template v-else>
-          <div v-if="orders.length" class="bw-orders-table-wrap">
-            <table class="bw-orders-table">
-              <thead>
-                <tr>
-                  <th>Order #</th>
-                  <th>Book</th>
-                  <th>Total</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in orders" :key="row.id">
-                  <td><span class="bw-order-code" :title="row.orderNumber">{{ row.orderNumber }}</span></td>
-                  <td :title="`${row.items[0]?.titleSnapshot || ''}${row.items[0]?.authorSnapshot ? ' — ' + row.items[0].authorSnapshot : ''}`">
-                    <span class="bw-td-ellipsis"><strong style="color: var(--bw-ink)">{{ row.items[0]?.titleSnapshot }}</strong></span>
-                  </td>
-                  <td class="bw-tabular" style="font-weight: 600">{{ appStore.formatMinor(row.totalMinor, row.currency) }}</td>
-                  <td><BwBadge :tone="statusTone(row.paymentStatus)" :title="row.paymentStatus.replace(/_/g, ' ')" size="sm">{{ row.paymentStatus.replace(/_/g, ' ') }}</BwBadge></td>
-                  <td>
-                    <div class="bw-order-actions">
-                      <BwButton
-                        v-if="row.invoiceId"
-                        :href="`/api/invoices/${row.invoiceId}/pdf`"
-                        target="_blank"
-                        rel="noopener"
-                        variant="neutral"
-                        size="sm"
-                      >
-                        <Download :size="13" /> {{ row.invoiceNumber || 'Invoice' }}
-                      </BwButton>
-                      <BwButton
-                        v-if="canCancel(row.paymentStatus)"
-                        variant="danger"
-                        size="sm"
-                        :loading="cancellingId === row.id"
-                        @click="cancelOrder(row)"
-                      >
-                        Cancel
-                      </BwButton>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <template v-if="orders.length">
+            <div class="bw-orders-table-wrap">
+              <table class="bw-orders-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Book</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="row in orders" :key="row.id">
+                    <td><span class="bw-order-code" :title="row.orderNumber">{{ row.orderNumber }}</span></td>
+                    <td :title="`${row.items[0]?.titleSnapshot || ''}${row.items[0]?.authorSnapshot ? ' — ' + row.items[0].authorSnapshot : ''}`">
+                      <span class="bw-td-ellipsis"><strong style="color: var(--bw-ink)">{{ row.items[0]?.titleSnapshot }}</strong></span>
+                    </td>
+                    <td class="bw-tabular" style="font-weight: 600">{{ appStore.formatMinor(row.totalMinor, row.currency) }}</td>
+                    <td><BwBadge :tone="statusTone(row.paymentStatus)" :title="row.paymentStatus.replace(/_/g, ' ')" size="sm">{{ row.paymentStatus.replace(/_/g, ' ') }}</BwBadge></td>
+                    <td>
+                      <div class="bw-order-actions">
+                        <BwButton
+                          v-if="row.invoiceId"
+                          :href="`/api/invoices/${row.invoiceId}/pdf`"
+                          target="_blank"
+                          rel="noopener"
+                          variant="neutral"
+                          size="sm"
+                        >
+                          <Download :size="13" /> {{ row.invoiceNumber || 'Invoice' }}
+                        </BwButton>
+                        <BwButton
+                          v-if="canCancel(row.paymentStatus)"
+                          variant="danger"
+                          size="sm"
+                          :loading="cancellingId === row.id"
+                          @click="cancelOrder(row)"
+                        >
+                          Cancel
+                        </BwButton>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mobile stacked cards for orders -->
+            <div class="bw-orders-mobile">
+              <article v-for="row in orders" :key="`m-${row.id}`" class="bw-order-card">
+                <div class="bw-order-card__top">
+                  <span class="bw-order-code">{{ row.orderNumber }}</span>
+                  <BwBadge :tone="statusTone(row.paymentStatus)" size="sm">{{ row.paymentStatus.replace(/_/g, ' ') }}</BwBadge>
+                </div>
+                <p class="bw-order-card__title">{{ row.items[0]?.titleSnapshot || 'Order' }}</p>
+                <div class="bw-order-card__bottom">
+                  <strong class="bw-tabular">{{ appStore.formatMinor(row.totalMinor, row.currency) }}</strong>
+                  <div class="bw-order-actions">
+                    <BwButton
+                      v-if="row.invoiceId"
+                      :href="`/api/invoices/${row.invoiceId}/pdf`"
+                      target="_blank"
+                      rel="noopener"
+                      variant="neutral"
+                      size="sm"
+                    >
+                      <Download :size="13" /> Invoice
+                    </BwButton>
+                    <BwButton
+                      v-if="canCancel(row.paymentStatus)"
+                      variant="danger"
+                      size="sm"
+                      :loading="cancellingId === row.id"
+                      @click="cancelOrder(row)"
+                    >
+                      Cancel
+                    </BwButton>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </template>
           <div v-else class="bw-empty-box">
             <p class="bw-muted" style="margin: 0">No orders yet.</p>
           </div>
@@ -277,6 +314,38 @@ onMounted(load)
   height: 100%;
   border-radius: 99px;
   background: var(--bw-primary);
+  transition: width 550ms var(--bw-ease);
+}
+
+.bw-orders-mobile {
+  display: none;
+}
+
+.bw-order-card {
+  padding: 16px;
+  border: 1px solid var(--bw-border);
+  border-radius: var(--bw-radius);
+  background: #fff;
+  box-shadow: var(--bw-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bw-order-card__top,
+.bw-order-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bw-order-card__title {
+  margin: 0;
+  font-family: var(--bw-font-serif);
+  font-size: 16.5px;
+  color: var(--bw-ink);
 }
 
 .bw-orders-table-wrap {
@@ -367,5 +436,11 @@ onMounted(load)
 
 @media (max-width: 720px) {
   .bw-lib-grid { grid-template-columns: 1fr; }
+  .bw-orders-table-wrap { display: none; }
+  .bw-orders-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 }
 </style>

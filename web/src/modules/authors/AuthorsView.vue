@@ -63,41 +63,49 @@ onMounted(async () => {
 }
 
 .bw-author-skel {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--bw-radius-lg);
-  background: var(--bw-surface-muted);
+  aspect-ratio: 4 / 4.5;
+  border: 1px solid var(--bw-border);
+  background: var(--bw-cream-subtle);
 }
 
 .bw-author-card {
   display: block;
+  text-align: center;
 
   h3 {
     margin: 14px 0 3px;
-    font-size: 20px;
-    transition: color 150ms ease;
+    font-size: 19px;
+    font-weight: 400;
+    transition: color 220ms ease;
   }
 
-  &:hover h3 { color: var(--bw-primary); }
-  &:hover .bw-author-card__img img { transform: scale(1.04); }
+  @media (hover: hover) {
+    &:hover h3 { color: var(--bw-secondary); }
+    &:hover .bw-author-card__img {
+      transform: translateY(-4px);
+      box-shadow: var(--bw-shadow-md);
+    }
+    &:hover .bw-author-card__img img { transform: scale(1.05); }
+  }
 }
 
 .bw-author-card__img {
-  aspect-ratio: 4 / 4.4;
-  border-radius: var(--bw-radius-lg);
+  aspect-ratio: 4 / 4.5;
   overflow: hidden;
   border: 1px solid var(--bw-border);
-  background: var(--bw-cream);
+  background: linear-gradient(145deg, var(--bw-cover-mist), var(--bw-cream));
   box-shadow: var(--bw-shadow-xs);
   display: grid;
   place-items: center;
   font-size: 52px;
-  color: var(--bw-primary);
+  color: var(--bw-secondary);
+  transition: transform 360ms var(--bw-ease), box-shadow 360ms var(--bw-ease);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 320ms var(--bw-ease);
+    transition: transform 600ms var(--bw-ease);
   }
 }
 
@@ -125,6 +133,7 @@ onMounted(async () => {
 @media (max-width: 960px) {
   .bw-authors-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
   }
 }
 </style>

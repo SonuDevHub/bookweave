@@ -1,5 +1,5 @@
 :root {
-  /* BookWeave Brand Palette */
+  /* BookWeave Brand Palette (aligned with editorial v1 theme) */
   --bw-primary: #5e7f49;
   --bw-primary-hover: #49673a;
   --bw-primary-active: #3d5630;
@@ -16,9 +16,22 @@
   --bw-surface-muted: #f5f6f3;
   --bw-ink: #263329;
   --bw-text: #38463c;
-  --bw-muted: #616d64;
-  --bw-border: #e3e5de;
-  --bw-border-strong: #c8cec1;
+  --bw-muted: #68736b;
+  --bw-border: #e5e7e3;
+  --bw-border-strong: #cdd2ca;
+
+  /* Book Cover Fallback Palette (from BookWeave v1) */
+  --bw-cover-night: #263329;
+  --bw-cover-forest: #49673a;
+  --bw-cover-sun: #e8d6ac;
+  --bw-cover-mist: #d7ded7;
+  --bw-cover-letters: #ead4cb;
+  --bw-cover-city: #40899b;
+  --bw-cover-roads: #c5d0ae;
+  --bw-cover-quiet: #e5e7e3;
+  --bw-cover-sky: #687b8d;
+  --bw-cover-text-light: #f7eedc;
+  --bw-cover-text-dark: #263329;
 
   /* Status Colors */
   --bw-success: #2f7d52;
@@ -28,31 +41,32 @@
   --bw-danger: #b43c3c;
   --bw-danger-soft: #fbecec;
 
-  /* Typography — Newsreader (editorial display) + DM Sans (UI/body) */
-  --bw-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --bw-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography — Georgia (editorial display) + Inter (UI/body) + Devanagari fallback */
+  --bw-font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --bw-font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Full-bleed responsive container (bands always span 100% viewport width) */
-  --bw-container: 1360px;
-  --bw-gutter: clamp(16px, 3vw, 40px);
+  --bw-container: 1280px;
+  --bw-gutter: clamp(20px, 3vw, 32px);
 
-  /* Slightly rounded production radii */
-  --bw-radius-xs: 5px;
-  --bw-radius-sm: 8px;
-  --bw-radius: 10px;
-  --bw-radius-lg: 14px;
-  --bw-radius-xl: 18px;
+  /* Editorial crisp radii paired with full-pill actions */
+  --bw-radius-xs: 4px;
+  --bw-radius-sm: 6px;
+  --bw-radius: 8px;
+  --bw-radius-lg: 12px;
+  --bw-radius-xl: 16px;
   --bw-radius-pill: 9999px;
 
   /* Layered crisp elevation */
   --bw-shadow-xs: 0 1px 2px rgba(38, 51, 41, 0.05);
-  --bw-shadow-sm: 0 2px 6px rgba(38, 51, 41, 0.06), 0 1px 2px rgba(38, 51, 41, 0.04);
-  --bw-shadow-md: 0 10px 28px rgba(38, 51, 41, 0.08), 0 2px 6px rgba(38, 51, 41, 0.04);
-  --bw-shadow-lg: 0 18px 46px rgba(38, 51, 41, 0.12), 0 4px 12px rgba(38, 51, 41, 0.06);
-  --bw-shadow-book: 0 14px 32px rgba(38, 51, 41, 0.16), 0 3px 8px rgba(38, 51, 41, 0.08);
+  --bw-shadow-sm: 0 4px 12px rgba(38, 51, 41, 0.08);
+  --bw-shadow-md: 0 12px 28px rgba(38, 51, 41, 0.1);
+  --bw-shadow-lg: 0 18px 42px rgba(38, 51, 41, 0.14);
+  --bw-shadow-book: 0 14px 28px rgba(38, 51, 41, 0.16), 0 4px 10px rgba(38, 51, 41, 0.08);
 
   /* Motion */
   --bw-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --bw-duration-fast: 160ms;
-  --bw-duration: 280ms;
+  --bw-duration-fast: 180ms;
+  --bw-duration: 300ms;
+  --bw-reveal-duration: 700ms;
 }

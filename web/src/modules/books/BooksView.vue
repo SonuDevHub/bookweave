@@ -2,9 +2,16 @@
   <div>
     <section class="bw-page-head">
       <div class="bw-container">
-        <p class="bw-eyebrow">{{ t('books.eyebrow') }}</p>
-        <h1>{{ t('books.title') }}</h1>
-        <p class="bw-lead">{{ t('books.subtitle') }}</p>
+        <p class="bw-eyebrow bw-eyebrow--sage">{{ t('books.eyebrow') }}</p>
+        <div class="bw-books-head-row">
+          <div>
+            <h1>{{ t('books.title') }}</h1>
+            <p class="bw-lead">{{ t('books.subtitle') }}</p>
+          </div>
+          <span v-if="!loading && !error" class="bw-books-count bw-tabular">
+            {{ total }} {{ total === 1 ? 'published title' : 'published titles' }}
+          </span>
+        </div>
       </div>
     </section>
 
@@ -32,7 +39,7 @@
           </div>
         </div>
 
-        <div class="bw-genre-chips">
+        <div class="bw-genre-chips bw-scroll-rail">
           <button
             type="button"
             class="bw-chip"
@@ -59,9 +66,9 @@
 
         <div v-if="loading" class="bw-catalogue-grid">
           <div v-for="n in 8" :key="n" class="bw-skel">
-            <div class="bw-skel__cover" />
-            <div class="bw-skel__line" style="width: 40%" />
-            <div class="bw-skel__line" style="width: 85%" />
+            <div class="bw-skel__cover bw-shimmer" />
+            <div class="bw-skel__line bw-shimmer" style="width: 40%" />
+            <div class="bw-skel__line bw-shimmer" style="width: 85%" />
           </div>
         </div>
 
@@ -73,7 +80,13 @@
 
         <template v-else-if="books.length > 0">
           <div class="bw-catalogue-grid">
-            <BookCard v-for="book in books" :key="book.id" :book="book" />
+            <RevealBlock
+              v-for="(book, idx) in books"
+              :key="book.id"
+              :delay="((idx % 4) + 1) as 1 | 2 | 3 | 4"
+            >
+              <BookCard :book="book" />
+            </RevealBlock>
           </div>
 
           <div v-if="total > 12" class="bw-pager-wrap">
@@ -88,6 +101,18 @@
         </div>
       </div>
     </section>
+
+    <section class="bw-section bw-section--cream bw-section--bordered bw-section--compact">
+      <div class="bw-container bw-books-cta">
+        <div>
+          <h2 class="bw-books-cta__title">Have a book of your own?</h2>
+          <p class="bw-muted" style="margin: 6px 0 0; font-size: 14px">
+            Tell us about your manuscript and publishing goals.
+          </p>
+        </div>
+        <BwButton to="/contact" variant="primary">Contact us</BwButton>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -99,6 +124,7 @@ import { BookOpen, Search } from 'lucide-vue-next'
 import { apiRequest } from '@/api/client'
 import type { BookDTO } from '@/types'
 import BookCard from '@/components/BookCard.vue'
+import RevealBlock from '@/components/RevealBlock.vue'
 import BwInput from '@/components/ui/BwInput.vue'
 import BwSelect from '@/components/ui/BwSelect.vue'
 import BwButton from '@/components/ui/BwButton.vue'
@@ -205,6 +231,33 @@ onMounted(loadBooks)
 </script>
 
 <style scoped lang="scss">
+.bw-books-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bw-books-count {
+  font-size: 13.5px;
+  color: var(--bw-muted);
+  white-space: nowrap;
+}
+
+.bw-books-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bw-books-cta__title {
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 400;
+}
+
 .bw-toolbar {
   display: flex;
   gap: 12px;
@@ -233,16 +286,17 @@ onMounted(loadBooks)
 }
 
 .bw-chip {
-  height: 34px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 16px;
+  flex-shrink: 0;
   border-radius: var(--bw-radius-pill);
   border: 1px solid var(--bw-border);
   background: #fff;
-  color: var(--bw-text);
+  color: var(--bw-ink);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: all 180ms var(--bw-ease);
 
   &:hover {
     border-color: var(--bw-primary);
@@ -253,6 +307,7 @@ onMounted(loadBooks)
     background: var(--bw-primary);
     border-color: var(--bw-primary);
     color: #fff;
+    font-weight: 600;
   }
 }
 
@@ -312,6 +367,26 @@ onMounted(loadBooks)
 }
 
 @media (max-width: 640px) {
+  .bw-toolbar__search {
+    min-width: 100%;
+    max-width: none;
+  }
+
+  .bw-toolbar__filters {
+    width: 100%;
+
+    > div {
+      flex: 1 1 0;
+      width: auto !important;
+      min-width: 0;
+    }
+  }
+
+  .bw-genre-chips {
+    margin-inline: calc(var(--bw-gutter) * -1);
+    padding-inline: var(--bw-gutter);
+  }
+
   .bw-catalogue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 14px;

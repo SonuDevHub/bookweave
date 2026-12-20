@@ -187,9 +187,9 @@ function clear() {
     box-shadow: 0 0 0 3px rgba(94, 127, 73, 0.14);
   }
 
-  &--sm { height: 34px; }
-  &--md { height: 42px; }
-  &--lg { height: 46px; }
+  &--sm { height: 36px; }
+  &--md { height: 44px; }
+  &--lg { height: 48px; }
 }
 
 .bw-field__input {
@@ -210,6 +210,9 @@ function clear() {
   &:disabled {
     cursor: not-allowed;
     color: var(--bw-muted);
+  }
+  @media (max-width: 640px) {
+    font-size: 16px;
   }
 }
 

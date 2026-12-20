@@ -463,14 +463,20 @@ onMounted(loadStudio)
 .bw-kpi {
   padding: 20px 22px;
   border: 1px solid var(--bw-border);
-  border-radius: var(--bw-radius-lg);
+  border-radius: var(--bw-radius);
   background: #fff;
   box-shadow: var(--bw-shadow-xs);
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition: transform 220ms var(--bw-ease), box-shadow 220ms var(--bw-ease);
 
-  strong { font-size: 26px; color: var(--bw-ink); }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bw-shadow-sm);
+  }
+
+  strong { font-size: 26px; font-weight: 600; color: var(--bw-ink); }
 }
 
 .bw-kpi__icon {
