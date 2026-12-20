@@ -2,10 +2,10 @@
 node_modules/
 **/node_modules/
 
-# Production builds
-dist/
-**/dist/
+# Production builds (root dist/ and server/dist/ are tracked so the server runs pre-built assets)
 build/
+web/dist/
+admin/dist/
 
 # Private uploaded PDFs (never commit!)
 private-uploads/
