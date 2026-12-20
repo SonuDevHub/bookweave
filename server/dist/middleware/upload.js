@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import multer from 'multer';
@@ -8,9 +9,23 @@ import { ALLOWED_IMAGE_MIME_TYPES, ALLOWED_PDF_MIME_TYPES } from '../constants/i
 import { getEnv } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
 function getTempUploadDir() {
-    const dir = path.resolve(getEnv().resolvedPrivateStorageDir, 'tmp');
-    fs.mkdirSync(dir, { recursive: true });
-    return dir;
+    const env = getEnv();
+    const fallbackDir = path.join(os.tmpdir(), 'bookweave-uploads');
+    if (env.PDF_STORAGE_PROVIDER === 'cloudinary_private') {
+        fs.mkdirSync(fallbackDir, { recursive: true });
+        return fallbackDir;
+    }
+    const dir = path.resolve(env.resolvedPrivateStorageDir, 'tmp');
+    try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.accessSync(dir, fs.constants.W_OK);
+        return dir;
+    }
+    catch (err) {
+        console.warn('[Upload] Private temp dir not writable, falling back to OS tmpdir:', err.message);
+        fs.mkdirSync(fallbackDir, { recursive: true });
+        return fallbackDir;
+    }
 }
 const imageMemoryUpload = multer({
     storage: multer.memoryStorage(),
@@ -113,8 +128,9 @@ export function bookMediaUpload() {
                 }
                 return next();
             }
-            catch {
+            catch (err) {
                 await cleanupUploadedFiles(req);
+                console.error('[Upload] Failed to validate uploaded files:', err.message);
                 return next(AppError.badRequest('Failed to validate uploaded files.'));
             }
         },

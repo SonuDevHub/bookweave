@@ -16,7 +16,7 @@ export interface IRevenueEntry extends Document {
   periodMonth: string // YYYY-MM
   channel: RevenueChannel
   source: RevenueSource
-  orderId: Types.ObjectId | null
+  orderId?: Types.ObjectId
   unitsSold: number
   currency: Currency
   grossAmountMinor: number
@@ -42,7 +42,7 @@ const revenueEntrySchema = new Schema<IRevenueEntry>(
     },
     channel: { type: String, enum: REVENUE_CHANNELS, default: 'bookweave_pdf' },
     source: { type: String, enum: REVENUE_SOURCES, default: 'manual_admin' },
-    orderId: { type: Schema.Types.ObjectId, ref: 'Order', default: null },
+    orderId: { type: Schema.Types.ObjectId, ref: 'Order', default: undefined },
     unitsSold: { type: Number, required: true, min: 0 },
     currency: { type: String, enum: CURRENCIES, default: 'INR' },
     grossAmountMinor: { type: Number, required: true, min: 0 },
@@ -59,7 +59,10 @@ const revenueEntrySchema = new Schema<IRevenueEntry>(
 
 revenueEntrySchema.index({ authorId: 1, periodMonth: -1 })
 revenueEntrySchema.index({ bookId: 1, periodMonth: -1 })
-revenueEntrySchema.index({ orderId: 1 }, { unique: true, sparse: true })
+revenueEntrySchema.index(
+  { orderId: 1 },
+  { unique: true, partialFilterExpression: { orderId: { $type: 'objectId' } } }
+)
 revenueEntrySchema.index({ status: 1, periodMonth: -1 })
 
 export const RevenueEntry = mongoose.model<IRevenueEntry>('RevenueEntry', revenueEntrySchema)

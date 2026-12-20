@@ -406,10 +406,10 @@ async function submit() {
   try {
     const fd = new FormData()
     Object.entries(form).forEach(([k, v]) => {
-      if (k === 'selectedAuthorKey') return
+      if (k === 'selectedAuthorKey' || v === null || v === undefined || v === '') return
       if (k === 'genres') fd.append(k, JSON.stringify(v))
       else if (k === 'physicalLinks') fd.append(k, JSON.stringify((v as any[]).filter((l) => l.label && l.url)))
-      else if (v !== '') fd.append(k, String(v))
+      else fd.append(k, String(v))
     })
     if (coverFile.value) fd.append('coverImage', coverFile.value)
     if (pdfFile.value) fd.append('ebookPdf', pdfFile.value)

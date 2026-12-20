@@ -52,12 +52,21 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
     return
   }
 
-  const mongoErr = err as { code?: number; message?: string }
+  const mongoErr = err as { code?: number; message?: string; keyPattern?: Record<string, unknown> }
   if (mongoErr?.code === 11000) {
+    const keys = Object.keys(mongoErr.keyPattern || {})
+    console.warn(`[Error] Duplicate key on ${req.method} ${req.originalUrl}:`, keys)
+    const message = keys.includes('orderId')
+      ? 'A revenue entry for this order already exists.'
+      : keys.includes('email')
+        ? 'An account with this email already exists.'
+        : keys.includes('slug')
+          ? 'A record with this URL slug already exists.'
+          : 'A record with this unique value already exists.'
     res.status(409).json({
       success: false,
       code: 'DUPLICATE_RESOURCE',
-      message: 'A record with this unique value already exists.',
+      message,
     })
     return
   }

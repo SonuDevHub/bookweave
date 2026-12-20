@@ -6,7 +6,7 @@ export function isCloudinaryConfigured() {
     const env = getEnv();
     return Boolean(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET);
 }
-function ensureConfigured() {
+export function ensureCloudinaryConfigured() {
     if (configured)
         return;
     const env = getEnv();
@@ -20,9 +20,9 @@ function ensureConfigured() {
 }
 export function uploadImageBuffer(buffer, folder) {
     if (!isCloudinaryConfigured()) {
-        throw new Error('Cloudinary is not configured.');
+        throw new Error('Cloudinary is not configured. Please check CLOUDINARY_* environment variables.');
     }
-    ensureConfigured();
+    ensureCloudinaryConfigured();
     return new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream({
             folder,
@@ -44,7 +44,7 @@ export function uploadImageBuffer(buffer, folder) {
 export async function deleteCloudinaryAsset(publicId, resourceType = 'image', type = 'upload') {
     if (!publicId || !isCloudinaryConfigured())
         return;
-    ensureConfigured();
+    ensureCloudinaryConfigured();
     try {
         await cloudinary.uploader.destroy(publicId, {
             resource_type: resourceType,

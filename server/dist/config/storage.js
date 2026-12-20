@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { Readable } from 'node:stream';
 import { getEnv } from './env.js';
-import { cloudinary, deleteCloudinaryAsset, isCloudinaryConfigured } from './cloudinary.js';
+import { cloudinary, deleteCloudinaryAsset, ensureCloudinaryConfigured, isCloudinaryConfigured, } from './cloudinary.js';
 import { CLOUDINARY_FOLDERS } from '../constants/index.js';
 function safeResolveLocal(subDir, fileKey) {
     const base = path.resolve(getEnv().resolvedPrivateStorageDir, subDir);
@@ -17,7 +17,11 @@ function safeResolveLocal(subDir, fileKey) {
 export async function storePrivatePdf(sourceFilePath, originalName, sizeBytes, bucket) {
     const env = getEnv();
     const uniqueId = `${Date.now()}-${crypto.randomUUID()}.pdf`;
-    if (env.PDF_STORAGE_PROVIDER === 'cloudinary_private' && isCloudinaryConfigured()) {
+    if (env.PDF_STORAGE_PROVIDER === 'cloudinary_private') {
+        if (!isCloudinaryConfigured()) {
+            throw new Error('Cloudinary is not configured for private PDF storage. Please check CLOUDINARY_* environment variables.');
+        }
+        ensureCloudinaryConfigured();
         const folder = bucket === 'ebooks' ? CLOUDINARY_FOLDERS.PRIVATE_EBOOKS : CLOUDINARY_FOLDERS.SAMPLES;
         const fileBuffer = await fsp.readFile(sourceFilePath);
         const result = await new Promise((resolve, reject) => {
@@ -84,6 +88,7 @@ export function createLocalPdfStream(fullPath, options) {
     return fs.createReadStream(fullPath, options);
 }
 export function getSignedCloudinaryPdfUrl(publicId) {
+    ensureCloudinaryConfigured();
     return cloudinary.utils.private_download_url(publicId, 'pdf', {
         resource_type: 'raw',
         type: 'private',

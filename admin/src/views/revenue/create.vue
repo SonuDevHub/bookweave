@@ -8,7 +8,7 @@
         </div>
         <el-row :gutter="20">
           <el-col :md="12" :xs="24"><el-form-item label="Author" required><AppSelect v-model="form.authorId" :options="authorOptions" filterable /></el-form-item></el-col>
-          <el-col :md="12" :xs="24"><el-form-item label="Book" required><AppSelect v-model="form.bookId" :options="bookOptions" filterable /></el-form-item></el-col>
+          <el-col :md="12" :xs="24"><el-form-item label="Book" required><AppSelect v-model="form.bookId" :options="bookOptions" filterable @change="onBookPicked" /></el-form-item></el-col>
           <el-col :md="6" :xs="12"><el-form-item label="Period (YYYY-MM)"><AppInput v-model="form.periodMonth" placeholder="2026-12" /></el-form-item></el-col>
           <el-col :md="6" :xs="12"><el-form-item label="Channel"><AppSelect v-model="form.channel" :options="channelOptions" /></el-form-item></el-col>
           <el-col :md="6" :xs="12"><el-form-item label="Units Sold"><el-input-number v-model="form.unitsSold" :min="0" class="w-100" /></el-form-item></el-col>
@@ -53,6 +53,7 @@ const detailLoading = ref(false)
 const saving = ref(false)
 const authorOptions = ref<any[]>([])
 const bookOptions = ref<any[]>([])
+const booksRaw = ref<any[]>([])
 
 const form = reactive({
   authorId: '',
@@ -83,8 +84,18 @@ const statusOptions = [
 
 const calculatedRoyalty = computed(() => (form.grossAmount * (form.royaltyRatePercent / 100)).toFixed(2))
 
+function onBookPicked(bookId: string) {
+  const book = booksRaw.value.find((b) => String(b._id) === String(bookId))
+  if (book?.authorRef) {
+    form.authorId = String(book.authorRef?._id || book.authorRef)
+  }
+}
+
 async function submit() {
   if (!form.authorId || !form.bookId) return ElMessage.warning('Select author and book')
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(form.periodMonth)) {
+    return ElMessage.warning('Period must be in YYYY-MM format (e.g. 2026-12)')
+  }
   saving.value = true
   try {
     const payload = {
@@ -115,8 +126,9 @@ onMounted(async () => {
       adminApi<{ data: any[] }>('/authors?limit=200'),
       adminApi<{ data: any[] }>('/books?limit=200'),
     ])
+    booksRaw.value = bRes.data || []
     authorOptions.value = (aRes.data || []).map((a) => ({ label: a.name, value: a._id }))
-    bookOptions.value = (bRes.data || []).map((b) => ({ label: b.title, value: b._id }))
+    bookOptions.value = booksRaw.value.map((b) => ({ label: b.title, value: b._id }))
     if (isEdit.value) {
       const res = await adminApi<{ data: any }>(`/revenue/${id.value}`)
       const d = res.data
@@ -133,8 +145,9 @@ onMounted(async () => {
         notes: d.notes || '',
       })
     } else {
-      form.authorId = authorOptions.value[0]?.value || ''
       form.bookId = bookOptions.value[0]?.value || ''
+      if (form.bookId) onBookPicked(form.bookId)
+      if (!form.authorId) form.authorId = authorOptions.value[0]?.value || ''
     }
   } finally { detailLoading.value = false }
 })

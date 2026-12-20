@@ -1,10 +1,12 @@
 import { getEnv } from './config/env.js';
 import { connectDB, disconnectDB } from './config/db.js';
+import { ensureCriticalIndexes } from './config/indexes.js';
 import { createApp } from './app.js';
 let server = null;
 async function bootstrap() {
     const env = getEnv(); // Fails fast if required env vars are missing/invalid
     await connectDB();
+    await ensureCriticalIndexes();
     const app = createApp();
     server = app.listen(env.PORT, () => {
         console.log(`[BookWeave] Running on port ${env.PORT} (${env.NODE_ENV}) | site: ${env.normalizedSiteUrl}`);
