@@ -23,7 +23,7 @@
             <p v-for="para in sec.paragraphs" :key="para">{{ para }}</p>
           </section>
           <div class="bw-legal-contact">
-            <p>Have questions about this policy? Reach our publishing desk at <a href="mailto:contact@thebookweave.com">contact@thebookweave.com</a>.</p>
+            <p>Have questions about this policy? Reach our publishing desk at <a href="mailto:bookweave.publication@gmail.com">bookweave.publication@gmail.com</a>.</p>
           </div>
         </article>
       </div>
@@ -128,7 +128,7 @@ const DOCS = {
       {
         heading: '1. Royalty Rates',
         paragraphs: [
-          'Each published book displays its agreed royalty percentage inside Author Studio (typically 70% on net BookWeave digital sales unless otherwise agreed in writing).',
+          'Each published book displays its agreed royalty percentage inside Author Studio.',
         ],
       },
       {
