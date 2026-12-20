@@ -465,7 +465,7 @@ onMounted(loadPage)
 </script>
 
 <style scoped lang="scss">
-.bw-book-page { width: 100%; }
+.bw-book-page { width: 100%; overflow-x: clip; }
 .bw-book-page__inner { padding-block: 32px 76px; }
 
 .bw-crumb {
@@ -483,6 +483,12 @@ onMounted(loadPage)
   grid-template-columns: 320px minmax(0, 1fr);
   gap: clamp(28px, 4.5vw, 56px);
   align-items: start;
+}
+
+.bw-detail__cover-col,
+.bw-detail__info {
+  width: 100%;
+  min-width: 0;
 }
 
 .bw-detail__cover {
@@ -670,6 +676,7 @@ onMounted(loadPage)
     font-size: 15.5px;
     line-height: 1.8;
     white-space: pre-line;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -683,6 +690,7 @@ onMounted(loadPage)
   gap: 18px;
   align-items: flex-start;
 
+  > div { min-width: 0; flex: 1; }
   h3 { font-size: 21px; }
 }
 
@@ -899,12 +907,30 @@ onMounted(loadPage)
 @media (max-width: 900px) {
   .bw-detail,
   .bw-detail-skel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
-  .bw-detail__cover-col { max-width: 240px; }
+  .bw-detail__cover-col {
+    width: 100%;
+    max-width: 100%;
+  }
+  .bw-detail__cover {
+    width: 100%;
+    max-width: 260px;
+    margin-inline: auto;
+  }
+  .bw-detail__shelf {
+    display: flex;
+    width: 100%;
+
+    > div {
+      width: auto !important;
+      flex: 1;
+      min-width: 0;
+    }
+  }
   .bw-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bw-rating-summary { grid-template-columns: 1fr; }
+  .bw-rating-summary { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
