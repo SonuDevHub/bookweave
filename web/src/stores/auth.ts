@@ -46,26 +46,6 @@ export const useAuthStore = defineStore('auth', () => {
     return res
   }
 
-  async function register(payload: {
-    name: string
-    email: string
-    password: string
-    phone?: string
-  }) {
-    const appStore = useAppStore()
-    const res = await apiRequest<{ data: { user: UserDTO }; message: string }>('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify({
-        ...payload,
-        preferredLocale: appStore.locale,
-        preferredCurrency: appStore.currency,
-      }),
-    })
-    user.value = res.data.user
-    await useWishlistStore().mergeGuestWishlist()
-    return res
-  }
-
   async function logout() {
     try {
       await apiRequest('/auth/logout', { method: 'POST' })
@@ -84,7 +64,6 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthor,
     fetchMe,
     login,
-    register,
     logout,
   }
 })

@@ -141,7 +141,7 @@
           {{ t('nav.signIn') }}
         </RouterLink>
 
-        <BwButton to="/author/publish" variant="primary" size="sm" class="bw-header__cta bw-header__desktop-only">
+        <BwButton :to="auth.isAuthenticated && auth.isAuthor ? '/author/publish' : '/contact'" variant="primary" size="sm" class="bw-header__cta bw-header__desktop-only">
           {{ t('nav.publish') }}
         </BwButton>
 
@@ -240,7 +240,7 @@
               </BwButton>
             </template>
 
-            <BwButton variant="primary" block @click="() => { drawerOpen = false; router.push('/author/publish') }">
+            <BwButton variant="primary" block @click="() => { drawerOpen = false; router.push(auth.isAuthenticated && auth.isAuthor ? '/author/publish' : '/contact') }">
               {{ t('nav.publish') }}
             </BwButton>
           </div>

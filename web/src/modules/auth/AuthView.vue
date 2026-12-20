@@ -19,27 +19,24 @@
           </BwButton>
         </form>
         <p class="bw-auth-switch">
-          New to BookWeave?
-          <RouterLink :to="{ path: '/register', query: route.query }">Create an account</RouterLink>
+          Want to publish with BookWeave?
+          <RouterLink to="/contact">Submit a publishing enquiry</RouterLink>
         </p>
       </template>
 
       <template v-else-if="props.mode === 'register'">
-        <h1>Create your account</h1>
-        <p class="bw-auth-sub">Read digital editions, save your wishlist, or publish your own book.</p>
-        <form class="bw-auth-form" @submit.prevent="handleRegister">
-          <BwInput v-model="form.name" label="Full Name" required />
-          <BwInput v-model="form.email" type="email" label="Email Address" autocomplete="email" required />
-          <BwInput v-model="form.phone" label="Phone (optional)" placeholder="+91 ..." />
-          <BwInput v-model="form.password" type="password" label="Password (min. 8 characters)" show-password required />
-          <BwButton variant="primary" size="lg" block native-type="submit" :loading="loading">
-            Create Account
-          </BwButton>
-        </form>
-        <p class="bw-auth-switch">
-          Already have an account?
-          <RouterLink :to="{ path: '/login', query: route.query }">Sign in</RouterLink>
+        <h1>Accounts are invite-only</h1>
+        <p class="bw-auth-sub">
+          Public registration is closed. Submit your details and book information through our publication enquiry form — our team will contact you and set up your account and book.
         </p>
+        <div class="bw-auth-form">
+          <BwButton to="/contact" variant="primary" size="lg" block>
+            Fill Publication Enquiry Form
+          </BwButton>
+          <BwButton to="/login" variant="neutral" size="lg" block>
+            Back to Sign in
+          </BwButton>
+        </div>
       </template>
 
       <template v-else>
@@ -106,27 +103,6 @@ async function handleLogin() {
     router.replace(redirect)
   } catch (err: any) {
     ElMessage.error(err?.message || 'Sign in failed.')
-  } finally {
-    loading.value = false
-  }
-}
-
-async function handleRegister() {
-  loading.value = true
-  try {
-    const res = await auth.register({
-      name: form.name,
-      email: form.email,
-      password: form.password,
-      phone: form.phone,
-    })
-    ElMessage.success(res.message)
-    const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/')
-      ? route.query.redirect
-      : '/library'
-    router.replace(redirect)
-  } catch (err: any) {
-    ElMessage.error(err?.message || 'Registration failed.')
   } finally {
     loading.value = false
   }

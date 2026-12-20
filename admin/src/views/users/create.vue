@@ -120,6 +120,7 @@ const route = useRoute()
 const router = useRouter()
 const formRef = ref<FormInstance>()
 const userId = computed(() => String(route.params.id || ''))
+const enquiryId = computed(() => String(route.query.enquiryId || ''))
 const isEdit = computed(() => Boolean(userId.value))
 const detailLoading = ref(false)
 const saving = ref(false)
@@ -201,6 +202,30 @@ async function loadDetail() {
   }
 }
 
+async function loadFromEnquiry() {
+  if (!enquiryId.value || isEdit.value) return
+  detailLoading.value = true
+  try {
+    const res = await adminApi<{ data: any }>(`/enquiries/${enquiryId.value}`)
+    const e = res.data || {}
+    Object.assign(form, {
+      name: e.authorName || '',
+      email: e.email || '',
+      phone: e.phone || '',
+      isAuthor: true,
+      emailVerified: true,
+      isBlocked: false,
+      preferredLocale: e.language === 'hi' || e.locale === 'hi' ? 'hi' : 'en',
+      designation: 'Author',
+      bio: e.authorBio || '',
+    })
+  } catch (err: any) {
+    ElMessage.error(err?.message || 'Unable to load enquiry details')
+  } finally {
+    detailLoading.value = false
+  }
+}
+
 async function submit() {
   const ok = await formRef.value?.validate().catch(() => false)
   if (!ok) return
@@ -222,15 +247,17 @@ async function submit() {
       fd.append('bio', form.bio.trim())
     }
     if (file.value) fd.append('profileImage', file.value)
+    if (!isEdit.value && enquiryId.value) fd.append('enquiryId', enquiryId.value)
 
     if (isEdit.value) {
       await adminApi(`/users/${userId.value}`, { method: 'PATCH', body: fd })
       ElMessage.success('User updated successfully')
+      router.push('/users')
     } else {
       await adminApi('/users', { method: 'POST', body: fd })
       ElMessage.success('User created successfully')
+      router.push(enquiryId.value ? `/enquiries/view/${enquiryId.value}` : '/users')
     }
-    router.push('/users')
   } catch (err: any) {
     ElMessage.error(err?.message || 'Save failed')
   } finally {
@@ -240,6 +267,7 @@ async function submit() {
 
 onMounted(() => {
   if (isEdit.value) loadDetail()
+  else if (enquiryId.value) loadFromEnquiry()
 })
 </script>
 

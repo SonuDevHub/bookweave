@@ -9,7 +9,7 @@
           <p class="bw-hero__lead">{{ t('home.subtitle') }}</p>
 
           <div class="bw-hero__actions">
-            <BwButton to="/author/publish" variant="primary" size="lg">
+            <BwButton to="/contact" variant="primary" size="lg">
               {{ t('home.ctaPrimary') }}
               <ArrowRight :size="16" />
             </BwButton>
@@ -72,7 +72,7 @@
           <BookOpen :size="32" />
           <h3 class="bw-serif">First titles arriving soon</h3>
           <p class="bw-muted">Our editorial desk is reviewing new submissions. Ready to publish yours?</p>
-          <BwButton to="/author/publish" variant="primary">Submit your book</BwButton>
+          <BwButton to="/contact" variant="primary">Submit your book</BwButton>
         </div>
       </div>
     </section>
@@ -145,11 +145,11 @@
           <p class="bw-revenue-band__desc">{{ t('home.revenueDesc') }}</p>
         </div>
         <div class="bw-revenue-band__actions">
-          <BwButton to="/author/publish" variant="neutral" size="lg" class="bw-btn-cream">
+          <BwButton to="/contact" variant="neutral" size="lg" class="bw-btn-cream">
             Publish a Book
           </BwButton>
-          <BwButton to="/contact" variant="ghost" size="lg" class="bw-btn-outline-light">
-            Talk to Editors
+          <BwButton to="/login" variant="ghost" size="lg" class="bw-btn-outline-light">
+            Author Sign In
           </BwButton>
         </div>
       </div>
@@ -272,16 +272,16 @@ const services = [
 ]
 
 const steps = [
-  { num: '01', title: 'Create your author profile', desc: 'Sign in and activate your Author Studio in one click.' },
-  { num: '02', title: 'Upload cover & PDF', desc: 'Add book details, your PDF edition, and optional physical store links.' },
-  { num: '03', title: 'Editorial review', desc: 'Our team verifies formatting and publishes your book live.' },
-  { num: '04', title: 'Track sales & royalties', desc: 'View monthly revenue updates and payouts right in your dashboard.' },
+  { num: '01', title: 'Submit publishing enquiry', desc: 'Share your author details, book summary, and publishing goals with our desk.' },
+  { num: '02', title: 'Editorial call & onboarding', desc: 'Our team contacts you personally, creates your author account, and sets up your book.' },
+  { num: '03', title: 'Review & publish live', desc: 'We finalize editing, cover, pricing, and publish your edition to BookWeave.' },
+  { num: '04', title: 'Track sales & royalties', desc: 'Sign in to Author Studio to view monthly revenue updates and payouts.' },
 ]
 
 const faqs = [
   {
-    q: 'Can I publish my book myself without technical knowledge?',
-    a: 'Yes. Our guided 3-step Author Studio walks you through book details, PDF upload, pricing, and review submission in a few minutes.',
+    q: 'How do I get an account and publish my book?',
+    a: 'Submit your details and book information through our publication enquiry form. Our team will review it, contact you personally, and create your author account and book listing.',
   },
   {
     q: 'How do readers read books on BookWeave?',

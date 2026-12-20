@@ -26,7 +26,7 @@
             At BookWeave, authors upload their book once, review editorial feedback right in their studio, link physical bookstore listings, and track every royalty entry updated by our publishing team.
           </p>
           <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap">
-            <BwButton to="/author/publish" variant="primary">Publish with Us</BwButton>
+            <BwButton to="/contact" variant="primary">Publish with Us</BwButton>
             <BwButton to="/books" variant="neutral">Explore Catalogue</BwButton>
           </div>
         </div>

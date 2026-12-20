@@ -6,7 +6,7 @@ import { Author } from '../../models/Author.js'
 import { CURRENCIES, USER_LOCALES } from '../../constants/index.js'
 import { asyncHandler } from '../../utils/asyncHandler.js'
 import { AppError } from '../../utils/AppError.js'
-import { getRandomAvatarColor, pickAvatarColor } from '../../utils/avatarColor.js'
+import { pickAvatarColor } from '../../utils/avatarColor.js'
 import { sendOtpEmail, isEmailConfigured } from '../../config/mailer.js'
 import { deleteCloudinaryAsset, uploadImageBuffer } from '../../config/cloudinary.js'
 import {
@@ -36,15 +36,6 @@ function serializeUser(user: any) {
     createdAt: user.createdAt,
   }
 }
-
-const registerSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(254).transform((v) => v.toLowerCase()),
-  password: z.string().min(8).max(128),
-  phone: z.string().trim().max(30).optional().default(''),
-  preferredLocale: z.enum(USER_LOCALES).optional().default('en'),
-  preferredCurrency: z.enum(CURRENCIES).optional().default('INR'),
-})
 
 const loginSchema = z.object({
   email: z.string().trim().email().max(254).transform((v) => v.toLowerCase()),
@@ -83,48 +74,13 @@ const router = Router()
 router.post(
   '/register',
   authLimiter,
-  validate(registerSchema),
-  asyncHandler(async (req, res) => {
-    const { name, email, password, phone, preferredLocale, preferredCurrency } = req.body
-
-    const exists = await User.exists({ email })
-    if (exists) throw AppError.conflict('An account with this email already exists.')
-
-    const passwordHash = await bcrypt.hash(password, 12)
-    const user = await User.create({
-      name,
-      email,
-      phone,
-      passwordHash,
-      avatarColor: getRandomAvatarColor(),
-      preferredLocale,
-      preferredCurrency,
-      emailVerified: !isEmailConfigured(),
-    })
-
-    if (isEmailConfigured()) {
-      issueOtp({
-        ownerType: 'user',
-        ownerId: user._id.toString(),
-        email: user.email,
-        purpose: 'user_email_verification',
-        requestIp: req.ip,
-      })
-        .then(({ otp }) => sendOtpEmail(email, otp, 'email_verify'))
-        .catch((err) => console.error('[Auth] Verification email error:', (err as Error).message))
-    }
-
-    const token = signUserToken(user._id.toString(), user.tokenVersion)
-    setUserCookie(res, token)
-
-    return res.status(201).json({
-      success: true,
-      message: isEmailConfigured()
-        ? 'Account created. A verification code has been sent to your email.'
-        : 'Account created successfully.',
-      data: { user: serializeUser(user) },
-    })
-  })
+  (_req, _res, next) => {
+    next(
+      AppError.forbidden(
+        'Public registration is disabled. Please submit a publishing enquiry so our team can create your account.'
+      )
+    )
+  }
 )
 
 router.post(

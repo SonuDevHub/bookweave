@@ -5,7 +5,7 @@
         <p class="bw-eyebrow">Publishing Services</p>
         <h1>Thoughtful support for every stage of your book.</h1>
         <p class="bw-lead">
-          Already have a finished PDF? Publish directly in Author Studio. Still refining your manuscript? Our editorial team is ready to help.
+          Tell us about your book through our publication enquiry form. Our editorial team will contact you, set up your account, and guide your book to launch.
         </p>
       </div>
     </section>
@@ -33,12 +33,12 @@
         <div>
           <h2 style="font-size: clamp(26px, 3vw, 34px)">Ready to publish your manuscript?</h2>
           <p class="bw-muted" style="margin: 8px 0 0; font-size: 15px">
-            Start in minutes using our guided Author Studio or send us an editorial enquiry.
+            Submit your details and manuscript info — our editorial team will review, contact you personally, and set up your account and book.
           </p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap">
-          <BwButton to="/author/publish" variant="primary" size="lg">Open Author Studio</BwButton>
-          <BwButton to="/contact" variant="neutral" size="lg">Contact Us</BwButton>
+          <BwButton to="/contact" variant="primary" size="lg">Publish Enquiry Form</BwButton>
+          <BwButton to="/login" variant="neutral" size="lg">Author Sign In</BwButton>
         </div>
       </div>
     </section>

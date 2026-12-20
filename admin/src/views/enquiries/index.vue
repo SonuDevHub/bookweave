@@ -30,7 +30,7 @@
         <span class="bw-cell-ellipsis" :title="row.bookTitle || 'NA'" style="font-weight: 500">{{ row.bookTitle || 'NA' }}</span>
       </template>
       <template #status="{ row }">
-        <StatusTag :status="mapStatus(row.status)" :label="(row.status || 'new').replace(/_/g, ' ')" />
+        <StatusTag :status="mapStatus(row.status)" :label="(row.status || 'new').replace(/[-_]/g, ' ')" />
       </template>
       <template #createdAt="{ row }">
         <span class="bw-tabular bw-muted" style="font-size: 12.5px">{{ formatDate(row.createdAt) }}</span>
@@ -74,8 +74,8 @@ const listQuery = reactive({ page: 1, limit: 10, search: '', status: '' })
 
 const statusOptions = [
   { label: 'New', value: 'new' },
+  { label: 'In Progress', value: 'in-progress' },
   { label: 'Contacted', value: 'contacted' },
-  { label: 'In Discussion', value: 'in_discussion' },
   { label: 'Closed', value: 'closed' },
 ]
 

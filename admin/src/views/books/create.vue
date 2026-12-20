@@ -198,6 +198,7 @@ const route = useRoute()
 const router = useRouter()
 const formRef = ref<FormInstance>()
 const bookId = computed(() => String(route.params.id || ''))
+const enquiryId = computed(() => String(route.query.enquiryId || ''))
 const isEdit = computed(() => Boolean(bookId.value))
 const detailLoading = ref(false)
 const authorsLoading = ref(false)
@@ -355,6 +356,44 @@ async function loadDetail() {
   }
 }
 
+async function loadFromEnquiry() {
+  if (!enquiryId.value || isEdit.value) return
+  detailLoading.value = true
+  try {
+    const res = await adminApi<{ data: any }>(`/enquiries/${enquiryId.value}`)
+    const e = res.data || {}
+    const convUserId = e.convertedUserId && typeof e.convertedUserId === 'object' ? String(e.convertedUserId._id) : ''
+    const convAuthorId = e.convertedAuthorId && typeof e.convertedAuthorId === 'object' ? String(e.convertedAuthorId._id) : ''
+    let matchedKey = ''
+    if (convUserId) {
+      const byUser = authorOptions.value.find((o) => o.userId === convUserId)
+      if (byUser) matchedKey = byUser.value
+    }
+    if (!matchedKey && convAuthorId) {
+      const byAuthor = authorOptions.value.find((o) => o.authorProfileId === convAuthorId)
+      if (byAuthor) matchedKey = byAuthor.value
+    }
+    if (!matchedKey && e.authorName) {
+      const byName = authorOptions.value.find((o) => o.name.toLowerCase() === String(e.authorName).toLowerCase())
+      if (byName) matchedKey = byName.value
+    }
+    if (matchedKey) onAuthorPicked(matchedKey)
+
+    Object.assign(form, {
+      title: e.bookTitle || '',
+      selectedAuthorKey: matchedKey,
+      genres: e.genre ? [e.genre] : [],
+      language: e.language === 'hi' ? 'hi' : 'en',
+      description: e.message || '',
+      publishingStatus: 'draft',
+    })
+  } catch (err: any) {
+    ElMessage.error(err?.message || 'Unable to load enquiry details')
+  } finally {
+    detailLoading.value = false
+  }
+}
+
 async function submit() {
   const valid = await formRef.value?.validate().catch(() => false)
   if (!valid) return
@@ -374,15 +413,17 @@ async function submit() {
     })
     if (coverFile.value) fd.append('coverImage', coverFile.value)
     if (pdfFile.value) fd.append('ebookPdf', pdfFile.value)
+    if (!isEdit.value && enquiryId.value) fd.append('enquiryId', enquiryId.value)
 
     if (isEdit.value) {
       await adminApi(`/books/${bookId.value}`, { method: 'PATCH', body: fd })
       ElMessage.success('Book updated successfully')
+      router.push('/books')
     } else {
       await adminApi('/books', { method: 'POST', body: fd })
       ElMessage.success('Book created successfully')
+      router.push(enquiryId.value ? `/enquiries/view/${enquiryId.value}` : '/books')
     }
-    router.push('/books')
   } catch (err: any) {
     ElMessage.error(err?.message || 'Save failed')
   } finally {
@@ -393,6 +434,7 @@ async function submit() {
 onMounted(async () => {
   await Promise.all([loadAuthorOptions(), loadGenreOptions()])
   if (isEdit.value) await loadDetail()
+  else if (enquiryId.value) await loadFromEnquiry()
 })
 </script>
 

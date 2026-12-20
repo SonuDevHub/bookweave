@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
@@ -325,6 +326,12 @@ router.post('/books', requirePermission('books', 'create'), ...bookMediaUpload()
             metaDescription: String(req.body.metaDescription || '').trim(),
         });
         invalidateSeoCache();
+        const enquiryId = String(req.body.enquiryId || '').trim();
+        if (enquiryId && mongoose.isValidObjectId(enquiryId)) {
+            await Enquiry.findByIdAndUpdate(enquiryId, {
+                $set: { convertedBookId: book._id, convertedAt: new Date() },
+            });
+        }
         await recordAuditLog(req, {
             action: 'book.create',
             entityType: 'book',
@@ -662,10 +669,30 @@ router.get('/enquiries/export', requirePermission('enquiries', 'export'), asyncH
     if (status && status !== 'all')
         filter.status = status;
     const rows = await Enquiry.find(filter).sort({ createdAt: -1 }).lean();
-    const header = ['Author', 'Email', 'Phone', 'Book Title', 'Genre', 'Stage', 'Services', 'Status', 'Message', 'Date'];
+    const header = ['Author', 'Email', 'Phone', 'City', 'Book Title', 'Genre', 'Language', 'Stage', 'Est Pages', 'Format', 'ISBN', 'Timeline', 'Services', 'Status', 'Converted User', 'Author Bio', 'Website/Social', 'Message', 'Date'];
     const csv = [
         header.map(escapeCsvCell).join(','),
-        ...rows.map((r) => [r.authorName, r.email, r.phone, r.bookTitle, r.genre, r.manuscriptStatus, r.services, r.status, r.message, new Date(r.createdAt).toISOString().slice(0, 10)]
+        ...rows.map((r) => [
+            r.authorName,
+            r.email,
+            r.phone,
+            r.city || '',
+            r.bookTitle,
+            r.genre,
+            r.language || 'en',
+            r.manuscriptStatus,
+            r.estimatedPages ?? '',
+            r.publishingGoal || '',
+            r.isbnStatus || '',
+            r.targetLaunchTimeline || '',
+            r.services,
+            r.status,
+            r.convertedUserId ? 'Yes' : 'No',
+            r.authorBio || '',
+            r.websiteOrSocial || '',
+            r.message,
+            new Date(r.createdAt).toISOString().slice(0, 10),
+        ]
             .map(escapeCsvCell)
             .join(',')),
     ].join('\r\n');
@@ -674,7 +701,11 @@ router.get('/enquiries/export', requirePermission('enquiries', 'export'), asyncH
     res.send('\uFEFF' + csv);
 }));
 router.get('/enquiries/:id', requirePermission('enquiries', 'view'), asyncHandler(async (req, res) => {
-    const doc = await Enquiry.findById(req.params.id).lean();
+    const doc = await Enquiry.findById(req.params.id)
+        .populate('convertedUserId', 'name email isAuthor')
+        .populate('convertedAuthorId', 'name slug')
+        .populate('convertedBookId', 'title slug publishingStatus')
+        .lean();
     if (!doc)
         throw AppError.notFound('Enquiry not found.');
     return res.status(200).json({ success: true, data: doc });
@@ -1117,6 +1148,20 @@ router.post('/users', requirePermission('users', 'create'), ...singleImageUpload
         });
         user.authorProfileId = authorDoc._id;
         await user.save();
+    }
+    const enquiryId = String(req.body.enquiryId || '').trim();
+    if (enquiryId && mongoose.isValidObjectId(enquiryId)) {
+        const enq = await Enquiry.findById(enquiryId);
+        if (enq) {
+            enq.convertedUserId = user._id;
+            if (user.authorProfileId)
+                enq.convertedAuthorId = user.authorProfileId;
+            if (!enq.convertedAt)
+                enq.convertedAt = new Date();
+            if (enq.status === 'new')
+                enq.status = 'contacted';
+            await enq.save();
+        }
     }
     await recordAuditLog(req, {
         action: 'user.create',

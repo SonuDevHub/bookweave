@@ -45,7 +45,7 @@
       <div>
         <h3 class="bw-footer__heading">Authors &amp; Readers</h3>
         <ul class="bw-footer__list">
-          <li><RouterLink to="/author/publish">{{ t('nav.publish') }}</RouterLink></li>
+          <li><RouterLink to="/contact">{{ t('nav.publish') }}</RouterLink></li>
           <li><RouterLink to="/author">{{ t('nav.authorStudio') }}</RouterLink></li>
           <li><RouterLink to="/library">{{ t('nav.library') }}</RouterLink></li>
           <li><RouterLink to="/wishlist">{{ t('nav.wishlist') }}</RouterLink></li>
